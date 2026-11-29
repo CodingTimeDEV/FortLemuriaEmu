@@ -1,12 +1,10 @@
 """Handlers for /api/monster-index/* endpoints."""
-from serverfiles import skel
-
+from serverfiles.types.classes.CMountMonsterModel import CMountMonsterModel
+from serverfiles.types.classes.CMonsterIndexMountMonsterDetailResponse import CMonsterIndexMountMonsterDetailResponse
 from serverfiles.types.classes.CMountMonsterThumbnailModel import CMountMonsterThumbnailModel
 from serverfiles.types.classes.CMonsterDescriptionModel import CMonsterDescriptionModel
 from serverfiles.types.classes.CMonsterIndexMountMonsterResponse import CMonsterIndexMountMonsterResponse
-from serverfiles.types.classes.COptionMonsterAiModel import COptionMonsterAiModel
 from serverfiles.types.classes.CMonsterModel import CMonsterModel
-from serverfiles.types.classes.CCommonResourceModel import CCommonResourceModel
 from serverfiles.types.classes.CMonsterIndexOptionMonsterResponse import CMonsterIndexOptionMonsterResponse
 from serverfiles.types.classes.CMonsterThumbnailModel import CMonsterThumbnailModel
 from serverfiles.types.classes.COptionMonsterModel import COptionMonsterModel
@@ -14,12 +12,8 @@ from serverfiles.types.classes.COptionMonsterSkillModel import COptionMonsterSki
 from serverfiles.types.classes.COptionMonsterThumbnailModel import COptionMonsterThumbnailModel
 from serverfiles.types.classes.CMonsterIndexOptionMonsterDetailResponse import CMonsterIndexOptionMonsterDetailResponse
 
-from serverfiles.types.enums.EAttackType import EAttackType
-from serverfiles.types.enums.EMonsterSpecies import EMonsterSpecies
-from serverfiles.types.enums.EMonsterVoiceCategory import EMonsterVoiceCategory
-from serverfiles.types.enums.EMonsterCategory import EMonsterCategory
+from serverfiles.types.enums.EMonsterTrainedStatusType import EMonsterTrainedStatusType
 from serverfiles.types.enums.EMonsterIndexStatus import EMonsterIndexStatus
-from serverfiles.types.enums.EMountType import EMountType
 from serverfiles.types.enums.EOptionMonsterRole import EOptionMonsterRole
 from serverfiles.types.enums.EElementalType import EElementalType
 from serverfiles.types.enums.ERarity import ERarity
@@ -65,40 +59,67 @@ def mountMonster(q, b):
 
 # Req body: {"mountMonsterId": <long>}
 def mountMonsterDetail(q, b):
-    mount = skel.default("MountMonsterModel")
-    mount["name"] = "MockMount"
-    mount["iconId"] = 1000001
-    mount["mountMonsterId"] = 1000001
-    mount["indexNo"] = 1
-    mount["monsterId"] = 1000001
+    MonsterIndexMountDetailResponse: CMonsterIndexMountMonsterDetailResponse = CMonsterIndexMountMonsterDetailResponse()
+    # MonsterIndexMountMonsterDetailResponse = skel.default("MonsterIndexMountMonsterDetailResponse")
 
-    monster = skel.default("MonsterModel")
-    monster["name"] = "MockMonster"
-    monster["monsterId"] = 1000001
-    monster["modelId"] = 1000001
-    monster["motionId"] = 1000001
-    monster["sequenceId"] = 1000001
-    monster["monsterId"] = 1000001
+    monsterMount: CMountMonsterModel = CMountMonsterModel()
+    monsterMount.m_szName = "MockMount"
+    monsterMount.m_iIconId = 1000001
+    monsterMount.m_iMountMonsterId = 1000001
+    monsterMount.m_iIndexNo = 1
+    monsterMount.m_iMonsterId = 1000001
+    MonsterIndexMountDetailResponse.m_MountMonster = monsterMount
 
-    MonsterIndexMountMonsterDetailResponse = skel.default("MonsterIndexMountMonsterDetailResponse")
-    MonsterIndexMountMonsterDetailResponse["mountMonster"] = mount
-    MonsterIndexMountMonsterDetailResponse["monster"] = monster
-    MonsterIndexMountMonsterDetailResponse["descriptions"] = [
-        {
-            "text": "Mock description",
-            "iconType": 1,
-            "isLocked": False
-        }
-    ]
-    MonsterIndexMountMonsterDetailResponse["strongStatusTypes"] = [2]
-    MonsterIndexMountMonsterDetailResponse["weakStatusTypes"] = [3]
+    # mount = skel.default("MountMonsterModel")
+    # mount["name"] = "MockMount"
+    # mount["iconId"] = 1000001
+    # mount["mountMonsterId"] = 1000001
+    # mount["indexNo"] = 1
+    # mount["monsterId"] = 1000001
+    # MonsterIndexMountMonsterDetailResponse["mountMonster"] = mount
 
-    MonsterIndexMountMonsterDetailResponse["commonResource"] = {
-        "subNotifications": [],
-        "badges": []
-    }
+    monster: CMonsterModel = CMonsterModel()
+    monster.m_szName = "MockMonster"
+    monster.m_iMonsterId = 1000001
+    monster.m_iModelId = 1000001
+    monster.m_iMotionId = 1000001
+    monster.m_iSeqId = 1000001
+    MonsterIndexMountDetailResponse.m_Monster = monster
 
-    return MonsterIndexMountMonsterDetailResponse
+    # monster = skel.default("MonsterModel")
+    # monster["name"] = "MockMonster"
+    # monster["monsterId"] = 1000001
+    # monster["modelId"] = 1000001
+    # monster["motionId"] = 1000001
+    # monster["sequenceId"] = 1000001
+    # MonsterIndexMountMonsterDetailResponse["monster"] = monster
+
+    MonsterDescriptionModel: CMonsterDescriptionModel = CMonsterDescriptionModel()
+    MonsterDescriptionModel.m_szText = "Mock description"
+    MonsterDescriptionModel.m_eIconType = EDeformedHeroineIconType.Reserve1
+    MonsterDescriptionModel.m_bIsLocked = False
+    MonsterIndexMountDetailResponse.m_arrDescriptions.append(MonsterDescriptionModel)
+
+    # MonsterIndexMountMonsterDetailResponse["descriptions"] = [
+    #     {
+    #         "text": "Mock description",
+    #         "iconType": 1,
+    #         "isLocked": False
+    #     }
+    # ]
+
+    MonsterIndexMountDetailResponse.m_arrStrongStatusTypes.append(EMonsterTrainedStatusType.HP)
+    # MonsterIndexMountMonsterDetailResponse["strongStatusTypes"] = [2]
+
+    MonsterIndexMountDetailResponse.m_arrWeakStatusTypes.append(EMonsterTrainedStatusType.Attack)
+    # MonsterIndexMountMonsterDetailResponse["weakStatusTypes"] = [3]
+
+    # MonsterIndexMountMonsterDetailResponse["commonResource"] = {
+    #     "subNotifications": [],
+    #     "badges": []
+    # }
+
+    return MonsterIndexMountDetailResponse.toJSON()
 
 # Req body: {}
 def optionMonster(q, b):
