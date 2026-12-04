@@ -1,5 +1,23 @@
 """Handlers for /api/monster-index/* endpoints."""
-from serverfiles import skel
+from serverfiles.types.classes.CMountMonsterModel import CMountMonsterModel
+from serverfiles.types.classes.CMonsterIndexMountMonsterDetailResponse import CMonsterIndexMountMonsterDetailResponse
+from serverfiles.types.classes.CMountMonsterThumbnailModel import CMountMonsterThumbnailModel
+from serverfiles.types.classes.CMonsterDescriptionModel import CMonsterDescriptionModel
+from serverfiles.types.classes.CMonsterIndexMountMonsterResponse import CMonsterIndexMountMonsterResponse
+from serverfiles.types.classes.CMonsterModel import CMonsterModel
+from serverfiles.types.classes.CMonsterIndexOptionMonsterResponse import CMonsterIndexOptionMonsterResponse
+from serverfiles.types.classes.CMonsterThumbnailModel import CMonsterThumbnailModel
+from serverfiles.types.classes.COptionMonsterModel import COptionMonsterModel
+from serverfiles.types.classes.COptionMonsterSkillModel import COptionMonsterSkillModel
+from serverfiles.types.classes.COptionMonsterThumbnailModel import COptionMonsterThumbnailModel
+from serverfiles.types.classes.CMonsterIndexOptionMonsterDetailResponse import CMonsterIndexOptionMonsterDetailResponse
+
+from serverfiles.types.enums.EMonsterTrainedStatusType import EMonsterTrainedStatusType
+from serverfiles.types.enums.EMonsterIndexStatus import EMonsterIndexStatus
+from serverfiles.types.enums.EOptionMonsterRole import EOptionMonsterRole
+from serverfiles.types.enums.EElementalType import EElementalType
+from serverfiles.types.enums.ERarity import ERarity
+from serverfiles.types.enums.EDeformedHeroineIconType import EDeformedHeroineIconType
 
 from . import register
 
@@ -21,120 +39,145 @@ def _monsterIndex_top(q, b):
 
 # Req body: {}
 def mountMonster(q, b):
-    return {
-        "commonResource":{
-                    "subNotifications":[],
-                    "badges":[]
-        },
-        "thumbnails": [ # Array of "MonsterThumbnailModel : Model, IHasNameSortStrategyValue, IHasMonsterIndexStatus"
-            {
-                "indexNo": 1, # Derived
-                "mountMonsterId": 1000001, # Derived
-                "rarity": 1, # Derived
-                "elementalType": 1, # Derived
-                "mountType": 1, # Derived
-                "grade": 1, # Derived
-                "monsterThumbnail": {
-                    "monsterId": 1000001,
-                    "name": "MockMount",
-                    "iconId": 1000001,
-                    "monsterIndexStatus": 4,
-                    "monsterModelId": 1
-                }
-            }
-        ]
-    }
+    MountMonsterThumbnailModel: CMountMonsterThumbnailModel = CMountMonsterThumbnailModel()
+    MountMonsterThumbnailModel.m_iIndexNo = 1
+    MountMonsterThumbnailModel.m_iMountMonsterId = 1000001
+    MountMonsterThumbnailModel.m_eRarity = ERarity(1)
+    MountMonsterThumbnailModel.m_eElementalType = EElementalType(1)
+    MountMonsterThumbnailModel.m_iGrade = 1
+    MountMonsterThumbnailModel.m_MonsterThumbnail = CMonsterThumbnailModel()
+    MountMonsterThumbnailModel.m_MonsterThumbnail.m_iMonsterId = 1000001
+    MountMonsterThumbnailModel.m_MonsterThumbnail.m_szName = "MockMount"
+    MountMonsterThumbnailModel.m_MonsterThumbnail.m_iIconId = 1000001
+    MountMonsterThumbnailModel.m_MonsterThumbnail.m_eMonsterIndexStatus = EMonsterIndexStatus(4)
+    MountMonsterThumbnailModel.m_MonsterThumbnail.m_iMonsterModelId = 1
+    
+    MonsterIndexMountMonsterResponse: CMonsterIndexMountMonsterResponse = CMonsterIndexMountMonsterResponse()
+    MonsterIndexMountMonsterResponse.m_arrThumbnails.append(MountMonsterThumbnailModel)
+
+    return MonsterIndexMountMonsterResponse.toJSON()
 
 # Req body: {"mountMonsterId": <long>}
 def mountMonsterDetail(q, b):
-    mount = skel.default("MountMonsterModel")
-    mount["name"] = "MockMount"
-    mount["iconId"] = 1000001
-    mount["mountMonsterId"] = 1000001
-    mount["indexNo"] = 1
-    mount["monsterId"] = 1000001
+    MonsterIndexMountDetailResponse: CMonsterIndexMountMonsterDetailResponse = CMonsterIndexMountMonsterDetailResponse()
+    # MonsterIndexMountMonsterDetailResponse = skel.default("MonsterIndexMountMonsterDetailResponse")
 
-    monster = skel.default("MonsterModel")
-    monster["name"] = "MockMonster"
-    monster["monsterId"] = 1000001
-    monster["modelId"] = 1000001
-    monster["motionId"] = 1000001
-    monster["sequenceId"] = 1000001
-    monster["monsterId"] = 1000001
+    monsterMount: CMountMonsterModel = CMountMonsterModel()
+    monsterMount.m_szName = "MockMount"
+    monsterMount.m_iIconId = 1000001
+    monsterMount.m_iMountMonsterId = 1000001
+    monsterMount.m_iIndexNo = 1
+    monsterMount.m_iMonsterId = 1000001
+    MonsterIndexMountDetailResponse.m_MountMonster = monsterMount
 
-    MonsterIndexMountMonsterDetailResponse = skel.default("MonsterIndexMountMonsterDetailResponse")
-    MonsterIndexMountMonsterDetailResponse["mountMonster"] = mount
-    MonsterIndexMountMonsterDetailResponse["monster"] = monster
-    MonsterIndexMountMonsterDetailResponse["descriptions"] = [
-        {
-            "text": "Mock description",
-            "iconType": 1,
-            "isLocked": False
-        }
-    ]
-    MonsterIndexMountMonsterDetailResponse["strongStatusTypes"] = [2]
-    MonsterIndexMountMonsterDetailResponse["weakStatusTypes"] = [3]
+    # mount = skel.default("MountMonsterModel")
+    # mount["name"] = "MockMount"
+    # mount["iconId"] = 1000001
+    # mount["mountMonsterId"] = 1000001
+    # mount["indexNo"] = 1
+    # mount["monsterId"] = 1000001
+    # MonsterIndexMountMonsterDetailResponse["mountMonster"] = mount
 
-    MonsterIndexMountMonsterDetailResponse["commonResource"] = {
-        "subNotifications": [],
-        "badges": []
-    }
+    monster: CMonsterModel = CMonsterModel()
+    monster.m_szName = "MockMonster"
+    monster.m_iMonsterId = 1000001
+    monster.m_iModelId = 1000001
+    monster.m_iMotionId = 1000001
+    monster.m_iSeqId = 1000001
+    MonsterIndexMountDetailResponse.m_Monster = monster
 
-    return MonsterIndexMountMonsterDetailResponse
+    # monster = skel.default("MonsterModel")
+    # monster["name"] = "MockMonster"
+    # monster["monsterId"] = 1000001
+    # monster["modelId"] = 1000001
+    # monster["motionId"] = 1000001
+    # monster["sequenceId"] = 1000001
+    # MonsterIndexMountMonsterDetailResponse["monster"] = monster
+
+    MonsterDescriptionModel: CMonsterDescriptionModel = CMonsterDescriptionModel()
+    MonsterDescriptionModel.m_szText = "Mock description"
+    MonsterDescriptionModel.m_eIconType = EDeformedHeroineIconType.Reserve1
+    MonsterDescriptionModel.m_bIsLocked = False
+    MonsterIndexMountDetailResponse.m_arrDescriptions.append(MonsterDescriptionModel)
+
+    # MonsterIndexMountMonsterDetailResponse["descriptions"] = [
+    #     {
+    #         "text": "Mock description",
+    #         "iconType": 1,
+    #         "isLocked": False
+    #     }
+    # ]
+
+    MonsterIndexMountDetailResponse.m_arrStrongStatusTypes.append(EMonsterTrainedStatusType.HP)
+    # MonsterIndexMountMonsterDetailResponse["strongStatusTypes"] = [2]
+
+    MonsterIndexMountDetailResponse.m_arrWeakStatusTypes.append(EMonsterTrainedStatusType.Attack)
+    # MonsterIndexMountMonsterDetailResponse["weakStatusTypes"] = [3]
+
+    # MonsterIndexMountMonsterDetailResponse["commonResource"] = {
+    #     "subNotifications": [],
+    #     "badges": []
+    # }
+
+    return MonsterIndexMountDetailResponse.toJSON()
 
 # Req body: {}
 def optionMonster(q, b):
-    return {
-        "commonResource":{
-                    "subNotifications":[],
-                    "badges":[]
-        },
-        "thumbnails": [ # Array of "OptionMonsterThumbnailModel : Model, IHasMonsterIndexStatus, IHasSortFilterTargetModel, IHasMonsterIndexNoSortStrategyValue, IHasOptionMonsterRole, IHasElementalType"
-            {
-                "indexNo": 1,
-                "optionMonsterId": 101001610,
-                "elementalType": 1, # Derived
-                "optionMonsterRole": 1, # Derived
-                "monsterThumbnail": {
-                    "monsterId": 101001610,
-                    "name": "MockMonster",
-                    "iconId": 101001610,
-                    "monsterIndexStatus": 4,
-                    "monsterModelId": 1
-                }
-            }
-        ]
-    }
+    monsterThumbnail = CMonsterThumbnailModel()
+    monsterThumbnail.m_iMonsterId = 101001610
+    monsterThumbnail.m_szName = "MockMonster"
+    monsterThumbnail.m_iIconId = 101001610
+    monsterThumbnail.m_eMonsterIndexStatus = EMonsterIndexStatus.Obtained
+    monsterThumbnail.m_iMonsterModelId = 1
+
+    thumbnail = COptionMonsterThumbnailModel()
+    thumbnail.m_iIndexNo = 1
+    thumbnail.m_iOptionMonsterId = 101001610
+    thumbnail.m_eElementalType = EElementalType.Fire
+    thumbnail.m_eOptionMonsterRole = EOptionMonsterRole.Attacker
+    thumbnail.m_MonsterThumbnail = monsterThumbnail
+
+    optionMonsterResponse = CMonsterIndexOptionMonsterResponse()
+    optionMonsterResponse.m_arrThumbnails.append(thumbnail)
+
+    return optionMonsterResponse.toJSON()
 
 # Req body: {"optionMonsterId": <long>}
 def optionMonsterDetail(q, b):
-    OptionMonsterModel = skel.default("OptionMonsterModel")
-    OptionMonsterModel["optionMonsterId"] = 101001610
-    OptionMonsterModel["name"] = "MockOptionMonster"
-    OptionMonsterModel["indexNo"] = 1
-    OptionMonsterModel["monsterId"] = 101001610
-    OptionMonsterModel["iconId"] = 101001610
-    OptionMonsterModel["role"] = 1
+    OptionMonsterModel: COptionMonsterModel = COptionMonsterModel()
+    OptionMonsterModel.m_iOptionMonsterId = 101001610
+    OptionMonsterModel.m_szName = "MockOptionMonster"
+    OptionMonsterModel.m_iIndexNo = 1
+    OptionMonsterModel.m_iMonsterId = 101001610
+    OptionMonsterModel.m_iIconId = 101001610
+    OptionMonsterModel.m_eRarity = ERarity.Star0
+    OptionMonsterModel.m_flRadius = 1
+    OptionMonsterModel.m_flScaleFactor = 1
+    OptionMonsterModel.m_eRole = EOptionMonsterRole.Attacker
+    OptionMonsterModel.m_eElementalType = EElementalType.Fire
 
-    OptionMonsterModel["scaleFactor"] = 1
-    OptionMonsterModel["radius"] = 1
+    MonsterModel: CMonsterModel = CMonsterModel()
+    MonsterModel.m_iMonsterId = 101001610
+    MonsterModel.m_szName = "MockMonster"
+    MonsterModel.m_iModelId = 101001610
+    MonsterModel.m_iMotionId = 300800110 # assets/app/external/character/enemy/animation/en_300800110_motion_list.asset
+    MonsterModel.m_iSeqId = 301500111 # assets/app/external/character/enemy/sequence/en_301500111_seq_list.asset
 
-    MonsterModel = skel.default("MonsterModel")
-    MonsterModel["name"] = "MockMonster"
-    MonsterModel["monsterId"] = 101001610
-    MonsterModel["modelId"] = 101001610
-    MonsterModel["motionId"] = 300800110 # assets/app/external/character/enemy/animation/en_300800110_motion_list.asset
-    MonsterModel["sequenceId"] = 301500111 # assets/app/external/character/enemy/sequence/en_301500111_seq_list.asset
+    MonsterDescriptionModel: CMonsterDescriptionModel = CMonsterDescriptionModel()
+    MonsterDescriptionModel.m_szText = "Mock description"
+    MonsterDescriptionModel.m_bIsLocked = False
 
-    MonsterIndexOptionMonsterDetailResponse = skel.default("MonsterIndexOptionMonsterDetailResponse")
-    MonsterIndexOptionMonsterDetailResponse["optionMonster"] = OptionMonsterModel
-    MonsterIndexOptionMonsterDetailResponse["monster"] = MonsterModel
-    MonsterIndexOptionMonsterDetailResponse["commonResource"] = {
-        "subNotifications": [],
-        "badges": []
-    }
+    OptionMonsterSkill: COptionMonsterSkillModel = COptionMonsterSkillModel()
+    OptionMonsterSkill.m_szName = "Mock Skill"
+    OptionMonsterSkill.m_szDescription = "Mock Skill Description"
 
-    return MonsterIndexOptionMonsterDetailResponse
+    MonsterIndexOptionMonsterDetailResponse: CMonsterIndexOptionMonsterDetailResponse = CMonsterIndexOptionMonsterDetailResponse()
+    MonsterIndexOptionMonsterDetailResponse.m_OptionMonster = OptionMonsterModel
+    MonsterIndexOptionMonsterDetailResponse.m_Monster = MonsterModel
+    MonsterIndexOptionMonsterDetailResponse.m_Description = MonsterDescriptionModel
+    MonsterIndexOptionMonsterDetailResponse.m_OptionMonsterSkill = OptionMonsterSkill
+
+    return MonsterIndexOptionMonsterDetailResponse.toJSON()
 
 register("/api/monster-index/top", _monsterIndex_top)
 
