@@ -8,8 +8,8 @@ from serverfiles.types.classes.CPlayerSkillModuleModel import CPlayerSkillModule
 
 class CPlayerSkillModel(CTypeImplBaseClass):
     m_iPlayerSkillId: int
-    m_strName: str
-    m_strDescription: str
+    m_szName: str
+    m_szDescription: str
     m_eMountType: EMountType
     m_eComboCommandType: EComboCommandType
     m_eSkillStyle: ESkillStyle
@@ -21,8 +21,8 @@ class CPlayerSkillModel(CTypeImplBaseClass):
     def toJSON(self) -> dict[str, Any]:
         return {
             "playerSkillId": self.m_iPlayerSkillId,
-            "name": self.m_strName,
-            "description": self.m_strDescription,
+            "name": self.m_szName,
+            "description": self.m_szDescription,
             "mountType": self.m_eMountType.value,
             "commandType": self.m_eComboCommandType.value,
             "style": self.m_eSkillStyle.value,
