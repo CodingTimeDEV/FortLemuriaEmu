@@ -9,8 +9,10 @@ class CPlayerStepSkillModel(CPlayerSkillModel):
     m_ePlayerStepSkillType: EPlayerStepSkillType
 
     def toJSON(self) -> dict[str, Any]:
-        return {
+        s = super().toJSON()
+        s.update({
             "playerStepSkillId": self.m_iPlayerStepSkillId,
             "mountType": self.m_eMountType.value,
-            "playerStepSkillType": self.m_ePlayerStepSkillType.value
-        }
+            "type": self.m_ePlayerStepSkillType.value
+        })
+        return s
