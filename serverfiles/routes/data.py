@@ -118,12 +118,14 @@ def _data_load(q, b):
         DataLoadResponse.m_DataSet.m_arrPlayerTapSkillModel.append(PlayerTapSkillModel)
 
     elif "Type=24&" in q:
-        PlayerStepSkillModel: CPlayerStepSkillModel = CPlayerStepSkillModel()
-        PlayerStepSkillModel.m_iPlayerStepSkillId = 1
-        PlayerStepSkillModel.m_eMountType = EMountType.Strike
-        PlayerStepSkillModel.m_ePlayerStepSkillType = EPlayerStepSkillType.ForwardStepAttack
-        PlayerStepSkillModel.m_iPlayerSkillId = 1
-        DataLoadResponse.m_DataSet.m_arrPlayerStepSkillModel.append(PlayerStepSkillModel)
+        # One step skill per direction (forward / right / left / back)
+        for direction in range(1, 5):
+            PlayerStepSkillModel: CPlayerStepSkillModel = CPlayerStepSkillModel()
+            PlayerStepSkillModel.m_iPlayerStepSkillId = direction
+            PlayerStepSkillModel.m_eMountType = EMountType.Strike
+            PlayerStepSkillModel.m_ePlayerStepSkillType = EPlayerStepSkillType(direction)
+            PlayerStepSkillModel.m_iPlayerSkillId = 1
+            DataLoadResponse.m_DataSet.m_arrPlayerStepSkillModel.append(PlayerStepSkillModel)
 
     elif "Type=26&" in q: # passiveSkills
         DataLoadResponse.m_DataSet.m_arrPassiveSkillModel = []
