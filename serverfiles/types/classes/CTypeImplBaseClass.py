@@ -76,7 +76,7 @@ class CTypeImplBaseClass(ABC):
         _SPEC_CACHE.pop(cls, None)
 
     @abstractmethod
-    def toJSON(self) -> dict[str, Any]:
+    def toJSON(self) -> dict[str, Any] | str:
         pass
 
     # ── lazy defaults: unset members are filled on first access ───────────────
