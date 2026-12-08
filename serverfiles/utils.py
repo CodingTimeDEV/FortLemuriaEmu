@@ -1,10 +1,18 @@
-"""Small helpers: time, logging, msgpack-Ext stripping."""
+"""Small helpers: time, logging, msgpack-Ext stripping, API error type."""
 import json
 import time
 import datetime
 import msgpack
 
 from .config import LOG_FILE
+
+
+class MockApiError(Exception):
+    """Raised by a handler to answer with a specific HTTP status + message."""
+
+    def __init__(self, status: int, message: str):
+        super().__init__(message)
+        self.status = status
 
 
 def now() -> int:
