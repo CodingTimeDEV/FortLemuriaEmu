@@ -16,7 +16,7 @@ class CQuestEventModel(CModel):
         return {
             "questEventId": self.m_iQuestEventId,
             "questId": self.m_iQuestId,
-            "questEventType": self.m_eQuestEventType.name if self.m_eQuestEventType else None,
+            "questEventType": self.m_eQuestEventType.value,
             "param": self.m_szParam,
             "isActive": self.m_bIsActive,
             "nextQuestEventId": self.m_iNextQuestEventId
