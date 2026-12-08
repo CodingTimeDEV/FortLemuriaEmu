@@ -22,7 +22,6 @@ class CStatusHolderObjectModel(CModel):
 
     def toJSON(self) -> dict[str, Any]:
         return {
-            "id": self.m_iId,
             "statusHolderObjectId": self.m_iStatusHolderObjectId,
             "name": self.m_szName,
             "gimmickAssetName": self.m_szGimmickAssetName,

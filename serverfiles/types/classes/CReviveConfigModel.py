@@ -12,7 +12,6 @@ class CReviveConfigModel(CModel):
 
     def toJSON(self) -> dict[str, Any]:
         return {
-            "id": self.m_iId,
             "utilityTicketId": self.m_iUtilityTicketId,
             "maxReviveCount": self.m_iMaxReviveCount,
             "maxRescueCount": self.m_iMaxRescueCount,
