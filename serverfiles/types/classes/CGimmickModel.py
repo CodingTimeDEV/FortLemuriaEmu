@@ -14,7 +14,7 @@ class CGimmickModel(CModel):
     m_arrAdditionalEffectIds: list[int]
     m_szParam: str
     m_iMapId: int
-    m_bDefaultEnabled: bool
+    m_bDefaultEnable: bool
     m_szDescription: str
 
     def toJSON(self) -> dict[str, Any]:
@@ -27,6 +27,6 @@ class CGimmickModel(CModel):
             "additionalEffectIds": self.m_arrAdditionalEffectIds,
             "param": self.m_szParam,
             "mapId": self.m_iMapId,
-            "defaultEnabled": self.m_bDefaultEnabled,
+            "defaultEnable": self.m_bDefaultEnable,
             "description": self.m_szDescription
         }

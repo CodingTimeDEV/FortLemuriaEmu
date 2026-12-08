@@ -29,7 +29,7 @@ class CQuestStageModel(CModel):
     m_szQuestGroupName: str
     m_szQuestName: str
     m_eQuestType: EQuestType
-    m_eQuestStageType: EQuestStageType
+    m_eStageType: EQuestStageType
     m_eMapType: EMapType
     m_szMapName: str
     m_eRecommendedElementalType: EElementalType
@@ -64,17 +64,17 @@ class CQuestStageModel(CModel):
 
     def toJSON(self) -> dict[str, Any]:
         return {
-            "questStageId": self.m_iQuestStageId,
             "questId": self.m_iQuestId,
-            "stageNumber": self.m_iStageNumber,
             "questGroupName": self.m_szQuestGroupName,
             "questName": self.m_szQuestName,
             "questType": self.m_eQuestType.value,
-            "questStageType": self.m_eQuestStageType.value,
+            "stageType": self.m_eStageType.value,
             "mapType": self.m_eMapType.value,
             "mapName": self.m_szMapName,
             "recommendedElementalType": self.m_eRecommendedElementalType.value,
             "recommendedAttackType": self.m_eRecommendedAttackType.value,
+            "firstClearRewards": [x.toJSON() for x in self.m_arrFirstClearRewards],
+            "clearRewards": [x.toJSON() for x in self.m_arrClearRewards],
             "state": self.m_eState.value,
             "floorCount": self.m_iFloorCount,
             "clearCondition": self.m_szClearCondition,
