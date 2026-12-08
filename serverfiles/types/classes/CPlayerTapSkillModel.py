@@ -5,13 +5,13 @@ from serverfiles.types.classes.CPlayerSkillModel import CPlayerSkillModel
 class CPlayerTapSkillModel(CPlayerSkillModel):
     m_iPlayerTapSkillId: int
     m_iPlayerSkillId: int
-    m_EMountType: EMountType
+    m_eMountType: EMountType
     m_iNo: int
 
     def toJSON(self) -> dict[str, Any]:
         return {
             "playerTapSkillId": self.m_iPlayerTapSkillId,
             "playerSkillId": self.m_iPlayerSkillId,
-            "mountType": self.m_EMountType.value,
+            "mountType": self.m_eMountType.value,
             "no": self.m_iNo
         }
