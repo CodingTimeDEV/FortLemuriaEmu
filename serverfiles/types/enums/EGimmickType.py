@@ -6,7 +6,7 @@ class EGimmickType(Enum):
 	Ruin = 3
 	Breakable = 4
 	RecoveryObject = 5
-	Npc = 6,
+	Npc = 6
 	StartPoint = 7
 	TreasureBox = 8
 	StationalDamage = 9
