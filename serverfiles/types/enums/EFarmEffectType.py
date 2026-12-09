@@ -7,7 +7,7 @@ class EFarmEffectType(Enum):
 	ExpMagicalDefense = 6
 	ExpElement = 7
 	ExpSP = 8
-	Love = 9,
+	Love = 9
 	Tension = 10
 	Fullness = 11
 	OptionMonsterExp = 12
