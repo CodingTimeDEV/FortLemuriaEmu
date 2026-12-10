@@ -22,7 +22,7 @@ class CEnemyAiModel(CModel):
             "searchRange": self.m_iSearchRange,
             "personalSpace": self.m_iPersonalSpace,
             "fieldOfView": self.m_iFieldOfView,
-            "searchOperationType": self.m_eSearchOperationType.name,
+            "searchOperationType": self.m_eSearchOperationType.value,
             "isLeadable": self.m_bIsLeadable,
             "ignoresStatusHolderObject": self.m_bIgnoresStatusHolderObject,
         }
