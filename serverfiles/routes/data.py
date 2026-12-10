@@ -3,6 +3,7 @@
 from ..config import MOCK_CHARACTER_ID
 from ..responses import mock_character, mock_character_profile
 from . import register
+from ..quests import quest_manager
 
 from serverfiles.types.classes.CHateModel import CHateModel
 from serverfiles.types.classes.CPlayableCharacterModel import CPlayableCharacterModel
@@ -20,6 +21,7 @@ from serverfiles.types.enums.EMountType import EMountType
 from serverfiles.types.enums.EWeaponType import EWeaponType
 from serverfiles.types.enums.EWeaponUse import EWeaponUse
 from serverfiles.types.enums.EElementalType import EElementalType
+from serverfiles.types.enums.ERarity import ERarity
 
 def _data_load(q, b):
     DataLoadResponse: CDataLoadResponse = CDataLoadResponse()
@@ -28,11 +30,12 @@ def _data_load(q, b):
         WeaponModel: CWeaponModel = CWeaponModel()
         WeaponModel.m_iWeaponID = 1
         WeaponModel.m_szWeaponName = "Mock Weapon"
+        WeaponModel.m_eRarity = ERarity.Star1
         WeaponModel.m_szDescription = "Mock Description"
         WeaponModel.m_eWeaponType = EWeaponType.Sword
         WeaponModel.m_eWeaponUse = EWeaponUse.Default
         WeaponModel.m_eElementalType = EElementalType.Fire
-        WeaponModel.m_iModelId = 220002
+        WeaponModel.m_iModelId = 110001
 
         DataLoadResponse.m_DataSet.m_arrWeapons.append(WeaponModel)
 
@@ -40,13 +43,14 @@ def _data_load(q, b):
         MountMonsterModel: CMountMonsterModel = CMountMonsterModel()
         MountMonsterModel.m_iMountMonsterId = 1
         MountMonsterModel.m_szName = "Mock"
-        MountMonsterModel.m_iMonsterId = 1
+        MountMonsterModel.m_eRarity = ERarity.Star1
+        MountMonsterModel.m_iMonsterId = 101001610
         MountMonsterModel.m_eMountType = EMountType.Strike
         MountMonsterModel.m_bIsDefault = True
         MountMonsterModel.m_iGrade = 1
         MountMonsterModel.m_iSequenceId = 1
-        MountMonsterModel.m_iBaseHp = 100
-        MountMonsterModel.m_iBaseSp = 100
+        MountMonsterModel.m_iBaseHp = 181
+        MountMonsterModel.m_iBaseSp = 80
         MountMonsterModel.m_iBaseAttack = 10
         MountMonsterModel.m_iBasePhysicalDefense = 10
         MountMonsterModel.m_iBaseMagicalDefense = 10
@@ -58,6 +62,7 @@ def _data_load(q, b):
         PlayableCharacterModel: CPlayableCharacterModel = CPlayableCharacterModel()
         PlayableCharacterModel.m_iPlayableCharacterId = 1
         PlayableCharacterModel.m_iCharacterId = MOCK_CHARACTER_ID
+        PlayableCharacterModel.m_eRarity = ERarity.Star1
         PlayableCharacterModel.m_eMountType = EMountType.Strike
         PlayableCharacterModel.m_iHateId = 1
         PlayableCharacterModel.m_iExtremeSkillId = 1
@@ -83,6 +88,19 @@ def _data_load(q, b):
         MonsterModel.m_iSeqId = 1
         DataLoadResponse.m_DataSet.m_arrMonsterModel.append(MonsterModel)
 
+        # Mount monster referenced by MountMonsterModel (Type=3)
+        MountModel: CMonsterModel = CMonsterModel()
+        MountModel.m_iMonsterId = 101001610
+        MountModel.m_szName = "Mount"
+        MountModel.m_iModelId = 101001610
+        MountModel.m_iMotionId = 101001610
+        MountModel.m_iSeqId = 101001610
+        DataLoadResponse.m_DataSet.m_arrMonsterModel.append(MountModel)
+
+        # Monsters the defined quests depend on (e.g. the Sword Goblin)
+        for monster in quest_manager.required_monsters():
+            DataLoadResponse.m_DataSet.m_arrMonsterModel.append(monster)
+
     elif "type=20" in q or "Type=20" in q:
         DataLoadResponse.m_DataSet.m_arrCharacterModel.append(mock_character())
 
@@ -100,6 +118,8 @@ def _data_load(q, b):
         PlayerSkillStatusModel.m_iPlayerSkillId = 1
         PlayerSkillStatusModel.m_iRank = 1
         PlayerSkillStatusModel.m_iAttackId = 201
+        PlayerSkillStatusModel.m_iMinAttackPower = 180
+        PlayerSkillStatusModel.m_iMaxAttackPower = 270
         PlayerSkillStatusModel.m_iConsumedSp = 0
         PlayerSkillStatusModel.m_iRecoveredSp = 0
         PlayerSkillStatusModel.m_iWincePoint = 0
