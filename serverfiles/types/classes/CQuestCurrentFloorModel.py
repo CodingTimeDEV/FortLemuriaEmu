@@ -20,13 +20,13 @@ class CQuestCurrentFloorModel(CModel):
     m_iMapId: int
     m_iFloor: int
     m_bHasDestination: bool
-    m_iDestinationGimmicId: int
+    m_iDestinationGimmickId: int
     m_vecDestination: CVector3
     m_MasterDataSet: CQuestFloorMasterDataSetModel
     m_QuestEventDataSet: CQuestEventDataSetModel
     m_arrMapEnemyGroups: list[CMapEnemyGroupModel]
     m_arrGimmicks: list[CGimmickModel]
-    m_bShrineExist: bool
+    m_bShrineExists: bool
     m_arrFieldBonusChallengeAreas: list[CFieldBonusChallengeAreaModel]
     m_FieldBonusChallengeContainer: CFieldBonusChallengeContainerModel
     m_arrDungeonPartInstallations: list[CDungeonPartInstallationModel]
@@ -41,13 +41,13 @@ class CQuestCurrentFloorModel(CModel):
             "mapId": self.m_iMapId,
             "floor": self.m_iFloor,
             "hasDestination": self.m_bHasDestination,
-            "destinationGimmicId": self.m_iDestinationGimmicId,
+            "destinationGimmickId": self.m_iDestinationGimmickId,
             "destination": self.m_vecDestination.toJSON(),
             "masterDataSet": self.m_MasterDataSet.toJSON(),
             "questEventDataSet": self.m_QuestEventDataSet.toJSON(),
             "mapEnemyGroups": [x.toJSON() for x in self.m_arrMapEnemyGroups],
             "gimmicks": [x.toJSON() for x in self.m_arrGimmicks],
-            "shrineExist": self.m_bShrineExist,
+            "shrineExists": self.m_bShrineExists,
             "fieldBonusChallengeAreas": [x.toJSON() for x in self.m_arrFieldBonusChallengeAreas],
             "fieldBonusChallengeContainer": self.m_FieldBonusChallengeContainer.toJSON(),
             "dungeonPartInstallations": [x.toJSON() for x in self.m_arrDungeonPartInstallations],

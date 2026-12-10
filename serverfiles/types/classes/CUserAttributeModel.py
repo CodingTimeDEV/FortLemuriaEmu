@@ -32,11 +32,11 @@ class CUserAttributeModel(CModel):
     m_eMapType: EMapType
     m_iMapId: int
     m_iDungeonId: int
-    m_BossDropBonusExpiresAt: Timestamp
+    m_BossDropBonusExpireAt: Timestamp
     m_bWasBossDropBonusEnableAsLastDungeonEnter: bool
     m_CharacterThumbnail: CCharacterThumbnailModel
     m_Emblem: CEmblemModel
-    m_ePrivacySetting: EFriendPrivacySettings
+    m_ePrivacySettings: EFriendPrivacySettings
     m_bCanTrackAd: bool
 
     def toJSON(self) -> dict[str, Any]:
@@ -46,7 +46,7 @@ class CUserAttributeModel(CModel):
             "personalCode": self.m_szPersonalCode,
             "name": self.m_szName,
             "message": self.m_szMessage,
-            "gender": self.m_eGender.name if self.m_eGender else None,
+            "gender": self.m_eGender.value,
             "mainUserCharacterId": self.m_szMainUserCharacterId,
             "money": self.m_iMoney,
             "maxWeaponNum": self.m_iMaxWeaponNum,
@@ -58,13 +58,13 @@ class CUserAttributeModel(CModel):
             "mountMonsterDeckNo": self.m_iMountMonsterDeckNo,
             "currentPartyNo": self.m_iCurrentPartyNo,
             "userProgressContents": [content.value for content in self.m_arrUserProgressContents] if self.m_arrUserProgressContents else [],
-            "mapType": self.m_eMapType.name if self.m_eMapType else None,
+            "mapType": self.m_eMapType.value,
             "mapId": self.m_iMapId,
             "dungeonId": self.m_iDungeonId,
-            "bossDropBonusExpiresAt": self.m_BossDropBonusExpiresAt,
+            "bossDropBonusExpireAt": self.m_BossDropBonusExpireAt,
             "wasBossDropBonusEnableAsLastDungeonEnter": self.m_bWasBossDropBonusEnableAsLastDungeonEnter,
             "characterThumbnail": self.m_CharacterThumbnail.toJSON() if self.m_CharacterThumbnail else None,
             "emblem": self.m_Emblem.toJSON() if self.m_Emblem else None,
-            "privacySetting": self.m_ePrivacySetting.value if self.m_ePrivacySetting else None,
+            "privacySettings": self.m_ePrivacySettings.value,
             "canTrackAd": self.m_bCanTrackAd
         }

@@ -8,7 +8,7 @@ from serverfiles.types.enums.EQuestEpisodeTiming import EQuestEpisodeTiming
 
 class CQuestEpisodeModel(CModel):
     m_iQuestEpisodeId: int
-    m_eQuestEpisodeType: EQuestEpisodeType
+    m_eType: EQuestEpisodeType
     m_szTitle: str
     m_iNo: int
     m_szAssetName: str
@@ -18,7 +18,7 @@ class CQuestEpisodeModel(CModel):
     def toJSON(self) -> dict[str, Any]:
         return {
             "questEpisodeId": self.m_iQuestEpisodeId,
-            "questEpisodeType": self.m_eQuestEpisodeType.value,
+            "type": self.m_eType.value,
             "title": self.m_szTitle,
             "no": self.m_iNo,
             "assetName": self.m_szAssetName,
