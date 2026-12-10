@@ -1,6 +1,8 @@
 from typing import Any
 
-class CCurrentGoldModel:
+from serverfiles.types.classes.CModel import CModel
+
+class CCurrentGoldModel(CModel):
     m_szUserId: str
     m_iGold: int
     m_iPaidGold: int
