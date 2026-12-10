@@ -1,0 +1,49 @@
+{
+  "extends": "default",
+  "server": {
+    "nextQuestId": 2
+  },
+  "questCurrentFloor": {
+    "questEventDataSet": {
+      "questEvents": [
+        {
+          "questEventId": 1,
+          "questEventType": "TalkCheckPoint",
+          "isActive": true,
+          "nextQuestEventId": 2,
+          "param": {
+            "Pos": {
+              "x": 10,
+              "y": 0,
+              "z": 10
+            },
+            "Rot": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "CollisionType": 1,
+            "ColliderCenter": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "ColliderSize": {
+              "x": 4,
+              "y": 4,
+              "z": 4
+            },
+            "QuestEpisodeId": 0,
+            "StartTransType": 0,
+            "EndTransType": 0
+          }
+        },
+        {
+          "questEventId": 2,
+          "questEventType": "QuestComplete",
+          "param": {}
+        }
+      ]
+    }
+  }
+}

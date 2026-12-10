@@ -1,0 +1,49 @@
+{
+  "questStage": {
+    "questName": "Prologue",
+    "questGroupName": "Prologue",
+    "questType": "RankQuest",
+    "stageType": "Field",
+    "mapType": "Field",
+    "state": "None",
+    "floorCount": 1,
+    "timeLimit": 0,
+    "defaultStartWarpId": 1,
+    "firstClearRewards": [],
+    "episodes": [],
+    "enteringMap": {
+      "mapSceneId": 10100101101,
+      "mapType": "Town"
+    }
+  },
+  "questCurrentFloor": {
+    "sceneId": 20010130101,
+    "mapId": 10100101101,
+    "floor": 1,
+    "gimmicks": [
+      {
+        "gimmickId": 1,
+        "areaId": 0,
+        "gimmickType": "StartPoint",
+        "mapId": 20010120101,
+        "defaultEnable": true,
+        "param": {
+          "WarpId": 1,
+          "FadeParamName": "",
+          "Name": "start",
+          "IsFreeWalkQuestAvailable": false
+        },
+        "relativePosition": [
+          -14,
+          1.3,
+          -10
+        ],
+        "relativeRotation": [
+          0,
+          159,
+          0
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "extends": "dungeon_battle",
+  "server": {
+    "nextQuestId": 0,
+    "onClear": {
+      "homeUnlocked": true,
+      "homeTutorialPending": true
+    }
+  },
+  "questCurrentFloor": {
+    "questEventDataSet": {
+      "questEvents": [
+        {
+          "questEventId": 1,
+          "questEventType": "WaitEnemyDefeat",
+          "param": {
+            "GroupId": 1,
+            "EnemyIds": [],
+            "Count": 1,
+            "IsWaitMerge": false,
+            "AnnihilationGimmickId": 0,
+            "HintDatas": []
+          },
+          "isActive": true,
+          "nextQuestEventId": 2
+        },
+        {
+          "questEventId": 2,
+          "questEventType": "QuestComplete",
+          "param": {}
+        }
+      ]
+    }
+  }
+}

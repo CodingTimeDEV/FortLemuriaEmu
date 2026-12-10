@@ -1,0 +1,125 @@
+{
+  "extends": "default",
+  "server": {
+    "nextQuestId": 2
+  },
+  "questStage": {
+    "clearAction": "ReachDestination",
+    "clearCondition": "Go to the marked place",
+    "episodes": [
+      {
+        "questEpisodeId": 5,
+        "questEpisodeType": "InQuest",
+        "assetName": "1_002_001_001",
+        "timing": 0,
+        "no": 1
+      },
+      {
+        "questEpisodeId": 1,
+        "questEpisodeType": "Epilogue",
+        "assetName": "1_002_001_002",
+        "timing": 2,
+        "no": 1
+      }
+    ]
+  },
+  "questCurrentFloor": {
+    "gimmicks": [
+      {
+        "gimmickId": 1,
+        "areaId": 0,
+        "gimmickType": "StartPoint",
+        "mapId": 10100101101,
+        "param": {
+          "WarpId": 1,
+          "FadeParamName": "",
+          "Name": "start",
+          "IsFreeWalkQuestAvailable": false
+        },
+        "relativePosition": [
+          0,
+          0,
+          0
+        ],
+        "relativeRotation": [
+          0,
+          0,
+          0
+        ],
+        "defaultEnable": true
+      }
+    ],
+    "questEventDataSet": {
+      "questEvents": [
+        {
+          "questEventId": 1,
+          "questEventType": "TalkCheckPoint",
+          "param": {
+            "Pos": {
+              "x": 10,
+              "y": 0,
+              "z": 10
+            },
+            "Rot": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "CollisionType": 2,
+            "ColliderCenter": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "ColliderSize": {
+              "x": 4,
+              "y": 4,
+              "z": 4
+            },
+            "QuestEpisodeId": 0,
+            "StartTransType": 0,
+            "EndTransType": 0
+          },
+          "isActive": false
+        },
+        {
+          "questEventId": 2,
+          "questEventType": "TalkCheckPoint",
+          "param": {
+            "Pos": {
+              "x": 10,
+              "y": 0,
+              "z": 10
+            },
+            "Rot": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "CollisionType": 2,
+            "ColliderCenter": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "ColliderSize": {
+              "x": 4,
+              "y": 4,
+              "z": 4
+            },
+            "QuestEpisodeId": 5,
+            "StartTransType": 0,
+            "EndTransType": 1
+          },
+          "isActive": true,
+          "nextQuestEventId": 3
+        },
+        {
+          "questEventId": 3,
+          "questEventType": "QuestComplete",
+          "param": {}
+        }
+      ]
+    }
+  }
+}

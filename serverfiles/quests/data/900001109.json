@@ -1,0 +1,93 @@
+{
+  "server": {
+    "nextQuestId": 900001101
+  },
+  "questStage": {
+    "questName": "Prologue",
+    "questGroupName": "Prologue",
+    "questType": "RankQuest",
+    "stageType": "Field",
+    "mapType": "Field",
+    "state": "None",
+    "floorCount": 1,
+    "timeLimit": 0,
+    "defaultStartWarpId": 1,
+    "firstClearRewards": [],
+    "episodes": [],
+    "enteringMap": {
+      "mapSceneId": 20010130101,
+      "mapType": "Field"
+    }
+  },
+  "questCurrentFloor": {
+    "questEventDataSet": {
+      "questEvents": [
+        {
+          "questEventId": 1,
+          "questEventType": "TalkCheckPoint",
+          "param": {
+            "Pos": {
+              "x": 1.71,
+              "y": 0.704,
+              "z": -45
+            },
+            "Rot": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "CollisionType": 1,
+            "ColliderCenter": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "ColliderSize": {
+              "x": 8,
+              "y": 4,
+              "z": 8
+            },
+            "QuestEpisodeId": 0,
+            "StartTransType": 0,
+            "EndTransType": 0
+          },
+          "isActive": true,
+          "nextQuestEventId": 2
+        },
+        {
+          "questEventId": 2,
+          "questEventType": "QuestComplete",
+          "param": {}
+        }
+      ]
+    },
+    "sceneId": 20010130101,
+    "mapId": 20010120101,
+    "floor": 1,
+    "gimmicks": [
+      {
+        "gimmickId": 1,
+        "areaId": 0,
+        "gimmickType": "StartPoint",
+        "mapId": 20010120101,
+        "defaultEnable": true,
+        "param": {
+          "WarpId": 1,
+          "FadeParamName": "",
+          "Name": "start",
+          "IsFreeWalkQuestAvailable": false
+        },
+        "relativePosition": [
+          -14,
+          1.3,
+          -10
+        ],
+        "relativeRotation": [
+          0,
+          159,
+          0
+        ]
+      }
+    ]
+  }
+}

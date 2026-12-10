@@ -1,0 +1,54 @@
+{
+  "server": {
+    "nextQuestId": 0,
+    "requires": "homeUnlocked",
+    "clearedState": "Cleared",
+    "firstClearFlag": "firstStoryCleared",
+    "rankGroup": 910001
+  },
+  "questStage": {
+    "questName": "1  First... a Signature?",
+    "questGroupName": "Episode 1",
+    "stageType": "Episode",
+    "state": "New",
+    "clearAction": "ReadEpisode",
+    "episodes": [
+      {
+        "questEpisodeId": 910001001,
+        "type": "Main",
+        "assetName": "1_001_001_001",
+        "timing": 1,
+        "no": 1
+      }
+    ],
+    "firstClearRewards": [
+      {
+        "clearReward": {
+          "generalItemType": "Money",
+          "id": 0,
+          "count": 500,
+          "param": ""
+        },
+        "isHidden": false
+      },
+      {
+        "clearReward": {
+          "generalItemType": "CharacterExp",
+          "id": 0,
+          "count": 75,
+          "param": ""
+        },
+        "isHidden": false
+      }
+    ],
+    "questType": "RankQuest"
+  },
+  "questListEntry": {
+    "description": "Fina has arrived safely at the Research Base. Wendy first asks her to sign an agreement to join the Research Commission.",
+    "questLabel": "Normal",
+    "difficulty": "Normal",
+    "visualImageId": 410101,
+    "startAt": "2020-01-01T00:00:00Z",
+    "endAt": "2099-12-31T23:59:59Z"
+  }
+}

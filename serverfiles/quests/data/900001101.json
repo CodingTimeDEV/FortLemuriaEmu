@@ -1,0 +1,70 @@
+{
+  "extends": "dungeon_battle",
+  "server": {
+    "nextQuestId": 900001102
+  },
+  "questCurrentFloor": {
+    "questEventDataSet": {
+      "questEvents": [
+        {
+          "questEventId": 1,
+          "questEventType": "WaitEnemyDefeat",
+          "param": {
+            "GroupId": 1,
+            "EnemyIds": [],
+            "Count": 1,
+            "IsWaitMerge": false,
+            "AnnihilationGimmickId": 0,
+            "HintDatas": []
+          },
+          "isActive": true,
+          "nextQuestEventId": 2
+        },
+        {
+          "questEventId": 2,
+          "questEventType": "ChangeEnemy",
+          "param": {
+            "EraseGroupIds": [],
+            "PopGroupIds": [
+              2
+            ],
+            "IsBossSituation": false,
+            "IsFadeIn": false
+          },
+          "isActive": false,
+          "nextQuestEventId": 3
+        },
+        {
+          "questEventId": 3,
+          "questEventType": "WaitEnemyDefeat",
+          "param": {
+            "GroupId": 2,
+            "EnemyIds": [],
+            "Count": 2,
+            "IsWaitMerge": false,
+            "AnnihilationGimmickId": 0,
+            "HintDatas": []
+          },
+          "isActive": false,
+          "nextQuestEventId": 4
+        },
+        {
+          "questEventId": 4,
+          "questEventType": "QuestComplete",
+          "param": {}
+        }
+      ]
+    }
+  },
+  "questStage": {
+    "episodes": [
+      {
+        "questEpisodeId": 900001101,
+        "type": "Prologue",
+        "assetName": "1_000_001_001",
+        "timing": 1,
+        "no": 0
+      }
+    ]
+  }
+}

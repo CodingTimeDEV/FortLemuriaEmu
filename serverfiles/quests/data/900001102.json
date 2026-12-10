@@ -1,0 +1,134 @@
+{
+  "extends": "default",
+  "server": {
+    "nextQuestId": 0,
+    "onClear": {
+      "homeUnlocked": true,
+      "homeTutorialPending": true
+    }
+  },
+  "questStage": {
+    "clearAction": "ReachDestination",
+    "clearCondition": "Head to the investigation base",
+    "enteringMap": {
+      "mapSceneId": 20010110101
+    },
+    "episodes": [
+      {
+        "questEpisodeId": 900001102,
+        "type": "Prologue",
+        "assetName": "1_000_001_005",
+        "timing": 1,
+        "no": 1
+      },
+      {
+        "questEpisodeId": 900001103,
+        "type": "InQuest",
+        "assetName": "1_000_001_006",
+        "timing": 0,
+        "no": 1
+      }
+    ]
+  },
+  "questCurrentFloor": {
+    "sceneId": 20010110101,
+    "mapId": 20010110101,
+    "gimmicks": [
+      {
+        "gimmickId": 1,
+        "areaId": 0,
+        "gimmickType": "StartPoint",
+        "mapId": 20010110101,
+        "defaultEnable": true,
+        "param": {
+          "WarpId": 1,
+          "FadeParamName": "",
+          "Name": "start",
+          "IsFreeWalkQuestAvailable": false
+        },
+        "relativePosition": [
+          69,
+          -8,
+          -287
+        ],
+        "relativeRotation": [
+          0,
+          30,
+          0
+        ]
+      }
+    ],
+    "questEventDataSet": {
+      "questEvents": [
+        {
+          "questEventId": 1,
+          "questEventType": "TalkCheckPoint",
+          "param": {
+            "Pos": {
+              "x": -22.49,
+              "y": -4.91,
+              "z": -92.06
+            },
+            "Rot": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "CollisionType": 2,
+            "ColliderCenter": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "ColliderSize": {
+              "x": 4,
+              "y": 4,
+              "z": 4
+            },
+            "QuestEpisodeId": 0,
+            "StartTransType": 0,
+            "EndTransType": 0
+          },
+          "isActive": false
+        },
+        {
+          "questEventId": 2,
+          "questEventType": "TalkCheckPoint",
+          "param": {
+            "Pos": {
+              "x": -22.49,
+              "y": -4.91,
+              "z": -92.06
+            },
+            "Rot": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "CollisionType": 2,
+            "ColliderCenter": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "ColliderSize": {
+              "x": 4,
+              "y": 4,
+              "z": 4
+            },
+            "QuestEpisodeId": 900001103,
+            "StartTransType": 0,
+            "EndTransType": 1
+          },
+          "isActive": true,
+          "nextQuestEventId": 3
+        },
+        {
+          "questEventId": 3,
+          "questEventType": "QuestComplete",
+          "param": {}
+        }
+      ]
+    }
+  }
+}
