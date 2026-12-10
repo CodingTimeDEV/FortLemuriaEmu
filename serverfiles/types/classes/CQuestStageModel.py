@@ -60,6 +60,7 @@ class CQuestStageModel(CModel):
     m_iVisualPresetId: int
     m_szClientAssignedValues: str
     m_EnteringMap: CQuestEnteringMapModel
+    m_iWholeSeed: int
     m_arrNpcHelpers: list[CNpcHelperModel]
 
     def toJSON(self) -> dict[str, Any]:
@@ -99,5 +100,6 @@ class CQuestStageModel(CModel):
             "visualPresetId": self.m_iVisualPresetId,
             "clientAssignedValues": self.m_szClientAssignedValues,
             "enteringMap": self.m_EnteringMap.toJSON(),
+            "wholeSeed": self.m_iWholeSeed,
             "npcHelpers": [x.toJSON() for x in self.m_arrNpcHelpers],
         }
