@@ -6,7 +6,6 @@ import msgpack
 
 from .config import LOG_FILE
 
-
 class MockApiError(Exception):
     """Raised by a handler to answer with a specific HTTP status + message."""
 
@@ -14,10 +13,8 @@ class MockApiError(Exception):
         super().__init__(message)
         self.status = status
 
-
 def now() -> int:
     return int(time.time())
-
 
 def log_event(payload: dict) -> None:
     """Append a single JSON line to the request log."""
@@ -28,7 +25,6 @@ def log_event(payload: dict) -> None:
             print(l)
     except OSError:
         pass
-
 
 def no_ext(x):
     """
