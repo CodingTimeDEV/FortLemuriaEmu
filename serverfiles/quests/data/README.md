@@ -1,14 +1,14 @@
 # Quest files
 
 One file per quest: `<questId>.json` (the file name is the questId). The QuestManager reads
-the file of the requested id; an id without a file gets the `default` template, so every
+the file of the requested id; an id without a file gets `default.json`, so every
 quest id keeps working. Edited files are picked up without a restart (a quest that is
 currently running – entered, not yet cleared – keeps the version it started with).
 
 ```
 quests/data/
   <questId>.json          active quests
-  _templates/<name>.json  shared parts, used with  "extends": "<name>"  (default.json is the fallback)
+  default.json            fallback quest for ids without a file
   examples/               ready-to-copy quests, NOT loaded (copy one to ../<questId>.json)
 
 Active: `910001001.json` (first story quest, unlocked by `homeUnlocked`). Example chain: `1_reach_destination` -> `2_goblin_*`
@@ -19,14 +19,12 @@ Active: `910001001.json` (first story quest, unlocked by `homeUnlocked`). Exampl
 ## Adding a quest
 
 1. Copy an example (or any quest) to `quests/data/<questId>.json`.
-2. Change what differs. Start with `"extends": "default"` and only write the differences –
-   objects are merged key by key, lists are replaced.
+2. Change what differs. Every file is complete on its own (there is no inheritance between files).
 
 ## Layout
 
 ```json
 {
-  "extends": "default",
   "server":            { ... },   progression / rules (below)
   "questStage":        { ... },   CQuestStageModel
   "questCurrentFloor": { ... },   CQuestCurrentFloorModel (gimmicks, enemy groups, dungeon part, events)
