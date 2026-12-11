@@ -1,10 +1,10 @@
 """Handlers for /api/farm/* endpoints."""
 from .. import skel
 from ..responses import mock_user_flags, mock_character, mock_character_profile
-from ..users import cur, uid, uname
+from ..users import cur, uid, uname, verified_user
 from . import register
 
-from ..config import MOCK_QUEST_MAP, MOCK_STAGE_TYPE
+from ..quests import quest_manager
 
 def _farm_top(q, b):
     d = skel.default("FarmTopResponse")
@@ -14,13 +14,18 @@ def _farm_top(q, b):
         name=uname(),
         personalCode=cur()["personalCode"],
     )
+    d["userAttribute"].update(quest_manager.account_attributes(cur()))
     d["userFlags"] = mock_user_flags()
+    tutorial_types = quest_manager.home_tutorial_types(verified_user())
+    if tutorial_types:
+        d["tutorialTypes"] = tutorial_types
     d["userGeneralItemDataSet"]["currentGold"].update(
         userId=uid(), gold=0, paidGold=0, freeGold=0
     )
 
     m = d["mapGenerateInfo"]
-    m['map'].update(mapId=MOCK_QUEST_MAP,type=MOCK_STAGE_TYPE)
+    map_id, stage_type = quest_manager.default_map()
+    m['map'].update(mapId=map_id, type=stage_type)
 
     h = d["homeDataSet"]
     h.update(
