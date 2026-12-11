@@ -34,8 +34,7 @@ def _quest_enter(q, b):
             raise MockApiError(403, "Quest is not unlocked")
 
     questEnterResponse = quest_manager.quest_enter(quest, user)
-    questEnterResponse["movingPath"] = None
-    return questEnterResponse
+    return questEnterResponse.toJSON()
 
 # ── /api/quest/clear ──────────────────────────────────────────────────────────
 def _quest_clear(q, b):
