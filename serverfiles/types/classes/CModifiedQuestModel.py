@@ -1,12 +1,11 @@
 from typing import Any
-from serverfiles.types.classes.CTypeImplBaseClass import CTypeImplBaseClass
+from serverfiles.types.classes.CTypeImplBaseClass import CTypeImplBaseClass, CsType
 from serverfiles.types.enums.EQuestType import EQuestType
-from serverfiles.types.classes.CQuestModel import CQuestModel
 
 class CModifiedQuestModel(CTypeImplBaseClass):
     m_szName: str
     m_eQuestType: EQuestType
-    m_Quest: CQuestModel
+    m_Quest: CsType["QuestModel"]  # lazy: CQuestModel -> ... -> CModifiedQuestModel is a cycle
 
     def toJSON(self) -> dict[str, Any]:
         return {

@@ -8,7 +8,9 @@ class CDungeonBossBattleModel(CModel):
     m_bStartHere: bool
     m_eOutbreakType: EBattleOutbreakType
 
-    def toJSON(self) -> dict[str, Any]:
+    def toJSON(self) -> dict[str, Any] | Any:
+        if self.__eq__(self.__class__.default()):
+            return None
         return {
             "round": self.m_iRound,
             "startHere": self.m_bStartHere,

@@ -18,7 +18,9 @@ class CPlayerSkillModel(CTypeImplBaseClass):
     m_arrPlayerSkillStatusModel: list[CPlayerSkillStatusModel]
     m_PlayerSkillModule: CPlayerSkillModuleModel
 
-    def toJSON(self) -> dict[str, Any]:
+    def toJSON(self) -> dict[str, Any] | Any:
+        if self.__eq__(self.__class__.default()):
+            return None
         return {
             "playerSkillId": self.m_iPlayerSkillId,
             "name": self.m_szName,

@@ -12,7 +12,9 @@ class CMonsterDesignModel(CModel):
     m_flRotate: float
     m_flPower: float
 
-    def toJSON(self) -> dict[str, Any]:
+    def toJSON(self) -> dict[str, Any] | Any:
+        if self.__eq__(self.__class__.default()):
+            return None
         return {
             "m_szTextureName": self.m_szTextureName,
             "m_szColor": self.m_szColor,

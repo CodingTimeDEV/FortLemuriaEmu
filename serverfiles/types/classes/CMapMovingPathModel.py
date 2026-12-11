@@ -13,7 +13,9 @@ class CMapMovingPathModel(CModel):
     m_vecRootPos: CVector3
     m_flScaleFactor: float
 
-    def toJSON(self) -> dict[str, Any]:
+    def toJSON(self) -> dict[str, Any] | Any:
+        if self.__eq__(self.__class__.default()):
+            return None
         return {
             "startName": self.m_szStartName,
             "startPos": self.m_vecStartPos.toJSON(),
