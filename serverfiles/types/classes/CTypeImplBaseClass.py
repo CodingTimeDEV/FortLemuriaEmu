@@ -122,6 +122,14 @@ class CTypeImplBaseClass(ABC):
             for name, _ in _member_specs(type(self))
         }
 
+    def __eq__(self, other: Any) -> bool:
+        if not isinstance(other, type(self)):
+            return False
+        for name, _ in _member_specs(type(self)):
+            if getattr(self, name) != getattr(other, name):
+                return False
+        return True
+
 
 # ── Not yet converted types ───────────────────────────────────────────────────
 @dataclass(frozen=True)
