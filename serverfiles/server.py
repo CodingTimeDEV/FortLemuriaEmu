@@ -1,6 +1,9 @@
 """HTTP server: TLS-aware ThreadingHTTPServer + request dispatcher."""
+import hashlib
+import json
 import os
 import re
+import shutil
 import socket
 import ssl
 import time
@@ -15,11 +18,15 @@ from .config import (
     KEY_FILE,
     HOST,
     PORT,
-    SKEL_SRCDIR
+    SKEL_SRCDIR,
+    STREAMING_DIR,
+    VIDEO_FALLBACKS,
+    MOCK_VIDEO_LANGUAGE_FALLBACK,
 )
-from .auth import resolve_user
-from .users import set_current_user, cur
-from .utils import now, log_event
+from .auth import resolve_auth
+from .quests import quest_manager
+from .users import set_current_user, set_request_context, quest_token, cur
+from .utils import now, log_event, MockApiError
 from .routes import ROUTES
 
 
@@ -33,6 +40,16 @@ try:
     _ssl_ctx.load_cert_chain(CERT_FILE, KEY_FILE)
 except (OSError, ssl.SSLError):
     _ssl_ctx = None
+
+
+# Paths whose config/state errors are reported as a 500 instead of crashing the handler
+QUEST_PATHS = ("/api/quest/enter", "/api/tutorial/quest-enter", "/api/quest/clear")
+# Paths that always get the mock bearer, even with clearable quests enabled
+QUEST_BOOTSTRAP_PATHS = (
+    "/api/boot/asset-bundle",
+    "/api/boot/top",
+    "/api/steam-payment/authenticate",
+)
 
 
 # ── Handler ────────────────────────────────────────────────────────────────────
@@ -51,13 +68,33 @@ class MockHandler(BaseHTTPRequestHandler):
     def _handle(self):
         u = urlparse(self.path)
         n = int(self.headers.get("Content-Length") or 0)
+
+        contentType = self.headers.get("Content-Type", "")
         body = self.rfile.read(n) if n else b""
         dec = None
         if body:
-            try:
-                dec = msgpack.unpackb(body, raw=False)
-            except Exception:
-                dec = body[:200].hex()
+            if contentType == "application/json":
+                dec = body.decode("utf-8", errors="replace")
+                dec = json.loads(dec)
+
+            elif contentType == "application/msgpack":
+                try:
+                    dec = msgpack.unpackb(body, raw=False)
+                except Exception:
+                    dec = body[:200].hex()
+
+            else:
+                log_event({"api_error": u.path, "status": 400, "message": f"Unsupported Content-Type: {contentType}"})
+                data = msgpack.packb(
+                    {"message": "Unsupported Content-Type", "code": 400, "type": 0},
+                    use_bin_type=True,
+                )
+                self.send_response(400)
+                self.send_header("Content-Type", "application/msgpack")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
 
         # ── log ──────────────────────────────────────────────────────────────
         log_event({
@@ -65,23 +102,61 @@ class MockHandler(BaseHTTPRequestHandler):
             "m": self.command,
             "path": u.path,
             "q": u.query,
-            "hdr": dict(self.headers),
+            "hdr": self.headers,
             "body": dec,
         })
+
+        # ── local fallback for language-specific videos ──────────────────────
+        if self._serve_video_fallback(u.path):
+            return
 
         # ── auth / user resolution ───────────────────────────────────────────
         ticket = None
         if u.path == "/api/steam-payment/authenticate" and isinstance(dec, dict):
             ticket = dec.get("ticket", "")
 
-        user = resolve_user(ticket, self.headers.get("User-Token"))
+        try:
+            auth = resolve_auth(
+                ticket,
+                self.headers.get("Authorization", ""),
+                self.headers.get("User-Token"),
+            )
+        except (OSError, ValueError, KeyError) as e:
+            log_event({"account_error": str(e)})
+            data = msgpack.packb(
+                {"message": "Mock account state unavailable", "code": 500, "type": 0},
+                use_bin_type=True,
+            )
+            self.send_response(500)
+            self.send_header("Content-Type", "application/msgpack")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        
+        user = auth.user
         set_current_user(user)
+        set_request_context(
+            verified_user=auth.verified_user,
+            quest_token=auth.quest_token,
+            idempotency_key=self.headers.get("Idempotency-Key"),
+            request_hash=hashlib.sha256(body).hexdigest(),
+        )
 
         # ── route ────────────────────────────────────────────────────────────
         if u.path.startswith("/api/sns/login-"):
             out, code = {}, 200
         elif u.path in ROUTES:
-            out, code = ROUTES[u.path](u.query, dec), 200
+            try:
+                out, code = ROUTES[u.path](u.query, dec), 200
+            except MockApiError as e:
+                out, code = {"message": str(e), "code": e.status, "type": 0}, e.status
+                log_event({"api_error": u.path, "status": code, "message": str(e)})
+            except (OSError, ValueError, KeyError) as e:
+                if u.path not in QUEST_PATHS:
+                    raise
+                out, code = {"message": "Quest configuration or state error", "code": 500, "type": 0}, 500
+                log_event({"api_error": u.path, "status": code, "error": str(e)})
         else:
             out, code = self._fallback(u.path)
 
@@ -93,10 +168,38 @@ class MockHandler(BaseHTTPRequestHandler):
             self.send_header("AssetBundle-Manifest", "local_latest")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("x-server-time", str(now()))
-        self.send_header("Authorization", "Bearer mocktoken1234567890")
+        # With clearable quests the real quest token is echoed back;
+        # the mock bearer is only sent where the client needs one to bootstrap.
+        if quest_token():
+            self.send_header("Authorization", "Bearer " + quest_token())
+        elif not quest_manager.tracking_enabled or u.path in QUEST_BOOTSTRAP_PATHS:
+            self.send_header("Authorization", "Bearer mocktoken1234567890")
         self.send_header("user-token", (user or {}).get("token", "mocktoken1234567890"))
         self.end_headers()
         self.wfile.write(data)
+
+    def _serve_video_fallback(self, path: str) -> bool:
+        """Serve a local mp4 for known language-specific videos. True if handled."""
+        fallback = VIDEO_FALLBACKS.get(path)
+        if not (self.command == "GET" and fallback and MOCK_VIDEO_LANGUAGE_FALLBACK):
+            return False
+        try:
+            video = open(os.path.join(STREAMING_DIR, fallback), "rb")
+        except OSError as e:
+            log_event({"video_fallback_error": path, "error": str(e)})
+            self.send_error(
+                404 if isinstance(e, FileNotFoundError) else 500,
+                "Fallback video unavailable",
+            )
+            return True
+        with video:
+            log_event({"video_fallback": path, "source": fallback})
+            self.send_response(200)
+            self.send_header("Content-Type", "video/mp4")
+            self.send_header("Content-Length", str(os.fstat(video.fileno()).st_size))
+            self.end_headers()
+            shutil.copyfileobj(video, self.wfile, 1024 * 1024)
+        return True
 
     def _fallback(self, path: str):
         """
@@ -149,5 +252,9 @@ def start(host: str = HOST, port: int = PORT) -> None:
     srv = MockServer((host, port), MockHandler)
     print(f"[mock-server] listening on {host}:{port} (TLS={'on' if _ssl_ctx else 'off'})")
     print(f"[mock-server] read path {_HERE}")
-    
-    srv.serve_forever()
+
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        print("[mock-server] shutting down")
+        srv.server_close()
