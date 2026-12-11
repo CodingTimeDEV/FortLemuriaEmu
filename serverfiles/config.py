@@ -30,7 +30,7 @@ VIDEO_FALLBACKS = {
 # ── Env-var switches ───────────────────────────────────────────────────────────
 SKIP_PROLOGUE: bool = os.environ.get("MOCK_SKIP_PROLOGUE", "0") == "1"
 # The quest the account is "in" (-1 = none). Everything else about quests lives in QUESTS_DIR.
-MOCK_CUR_QUEST: int = int(os.environ.get("MOCK_CUR_QUEST", "0"))
+MOCK_CUR_QUEST: int = int(os.environ.get("MOCK_CUR_QUEST", "900001109"))
 MOCK_CHARACTER_ID: int = int(os.environ.get("MOCK_CHARACTER_ID", "1001"))
 MOCK_VIDEO_LANGUAGE_FALLBACK: bool = os.environ.get("MOCK_VIDEO_LANGUAGE_FALLBACK") == "1"
 
