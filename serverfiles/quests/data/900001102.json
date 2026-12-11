@@ -1,18 +1,15 @@
 {
-  "extends": "default",
-  "server": {
-    "nextQuestId": 0,
-    "onClear": {
-      "homeUnlocked": true,
-      "homeTutorialPending": true
-    }
-  },
   "questStage": {
-    "clearAction": "ReachDestination",
-    "clearCondition": "Head to the investigation base",
-    "enteringMap": {
-      "mapSceneId": 20010110101
-    },
+    "questName": "Prologue",
+    "questGroupName": "Prologue",
+    "questType": "RankQuest",
+    "stageType": "Field",
+    "mapType": "Field",
+    "state": "None",
+    "floorCount": 1,
+    "timeLimit": 0,
+    "defaultStartWarpId": 1,
+    "firstClearRewards": [],
     "episodes": [
       {
         "questEpisodeId": 900001102,
@@ -28,11 +25,18 @@
         "timing": 0,
         "no": 1
       }
-    ]
+    ],
+    "enteringMap": {
+      "mapSceneId": 20010110101,
+      "mapType": "Town"
+    },
+    "clearAction": "ReachDestination",
+    "clearCondition": "Head to the investigation base"
   },
   "questCurrentFloor": {
     "sceneId": 20010110101,
     "mapId": 20010110101,
+    "floor": 1,
     "gimmicks": [
       {
         "gimmickId": 1,
@@ -60,37 +64,6 @@
     ],
     "questEventDataSet": {
       "questEvents": [
-        {
-          "questEventId": 1,
-          "questEventType": "TalkCheckPoint",
-          "param": {
-            "Pos": {
-              "x": -22.49,
-              "y": -4.91,
-              "z": -92.06
-            },
-            "Rot": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "CollisionType": 2,
-            "ColliderCenter": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "ColliderSize": {
-              "x": 4,
-              "y": 4,
-              "z": 4
-            },
-            "QuestEpisodeId": 0,
-            "StartTransType": 0,
-            "EndTransType": 0
-          },
-          "isActive": false
-        },
         {
           "questEventId": 2,
           "questEventType": "TalkCheckPoint",
@@ -129,6 +102,13 @@
           "param": {}
         }
       ]
+    }
+  },
+  "server": {
+    "nextQuestId": 0,
+    "onClear": {
+      "homeUnlocked": true,
+      "homeTutorialPending": true
     }
   }
 }

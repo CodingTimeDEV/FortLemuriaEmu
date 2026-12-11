@@ -1,9 +1,346 @@
 {
-  "extends": "dungeon_battle",
   "server": {
+    "requiredMonsters": [
+      {
+        "monsterId": 200200110,
+        "name": "Sword Goblin",
+        "species": 2,
+        "modelId": 1007001,
+        "motionId": 1007001,
+        "sequenceId": 200200110
+      }
+    ],
     "nextQuestId": 900001102
   },
+  "questStage": {
+    "questName": "Prologue",
+    "questGroupName": "Prologue",
+    "questType": "RankQuest",
+    "stageType": "FixedDungeon",
+    "mapType": "Dungeon",
+    "state": "None",
+    "floorCount": 1,
+    "timeLimit": 0,
+    "defaultStartWarpId": 1,
+    "firstClearRewards": [],
+    "episodes": [
+      {
+        "questEpisodeId": 900001101,
+        "type": "Prologue",
+        "assetName": "1_000_001_001",
+        "timing": 1,
+        "no": 0
+      }
+    ],
+    "enteringMap": {
+      "mapSceneId": 20010120101,
+      "mapType": "Field",
+      "mapLocationId": 101,
+      "buildingType": "Temple",
+      "enteringMapGimmick": {
+        "gimmickId": 7001,
+        "areaId": 0,
+        "gimmickType": "EnteringMap",
+        "mapId": 20010120101,
+        "defaultEnable": true,
+        "param": {
+          "PointId": 1,
+          "FadeParamName": ""
+        },
+        "relativePosition": [
+          0,
+          0,
+          -15
+        ],
+        "relativeRotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "clearCondition": "Defeat 3 Sword Goblins",
+    "clearAction": "DefeatEnemies",
+    "clearActionDetail": {
+      "enemyIds": [
+        200200110
+      ],
+      "enemyCount": 3
+    },
+    "enemyDataSet": {
+      "enemies": [
+        {
+          "enemyId": 200200110,
+          "name": "Sword Goblin",
+          "monsterId": 200200110,
+          "originalMonsterId": 200200110,
+          "scaleFactor": 1.0,
+          "playerTargetScaleFactor": 1.0,
+          "hateId": 1,
+          "enemyAiId": 200200110,
+          "easyBreakPlayerSkill": null,
+          "enemyAi": {
+            "enemyAiId": 200200110,
+            "aiId": 200200110,
+            "battleRange": 5,
+            "searchRange": 20,
+            "personalSpace": 2,
+            "fieldOfView": 180,
+            "searchOperationType": "Default"
+          },
+          "enemyActions": [
+            {
+              "enemyActionId": 2002001101,
+              "name": "Slash 1",
+              "attackType": 1,
+              "range": 3,
+              "attackPower": 10,
+              "attackId": 1,
+              "attackActionIds": [
+                1
+              ],
+              "additionalEffectIds": [],
+              "bulletIds": []
+            },
+            {
+              "enemyActionId": 2002001102,
+              "name": "Slash 2",
+              "attackType": 1,
+              "range": 3,
+              "attackPower": 10,
+              "attackId": 2,
+              "attackActionIds": [
+                2
+              ],
+              "additionalEffectIds": [],
+              "bulletIds": []
+            },
+            {
+              "enemyActionId": 2002001103,
+              "name": "Slash 3",
+              "attackType": 1,
+              "range": 3,
+              "attackPower": 10,
+              "attackId": 3,
+              "attackActionIds": [
+                3
+              ],
+              "additionalEffectIds": [],
+              "bulletIds": []
+            }
+          ]
+        }
+      ],
+      "attackActions": [
+        {
+          "attackActionId": 1,
+          "name": "Slash 1",
+          "attackPower": 10,
+          "breakPower": 1,
+          "wincePower": 1,
+          "elementalPower": 0,
+          "additionalEffectIds": []
+        },
+        {
+          "attackActionId": 2,
+          "name": "Slash 2",
+          "attackPower": 10,
+          "breakPower": 1,
+          "wincePower": 1,
+          "elementalPower": 0,
+          "additionalEffectIds": []
+        },
+        {
+          "attackActionId": 3,
+          "name": "Slash 3",
+          "attackPower": 10,
+          "breakPower": 1,
+          "wincePower": 1,
+          "elementalPower": 0,
+          "additionalEffectIds": []
+        }
+      ]
+    },
+    "visualType": 1,
+    "visualPresetId": 2,
+    "bgmId": 58
+  },
   "questCurrentFloor": {
+    "sceneId": 3001011410003,
+    "mapId": 3001011410003,
+    "floor": 1,
+    "gimmicks": [],
+    "dungeonPartInstallations": [
+      {
+        "areaId": 1,
+        "isFloorEntrance": true,
+        "dungeonPartId": 101200000000000026,
+        "dungeonPartName": "DG1012_bossroom01_G01_01",
+        "visualId": 1012,
+        "gimmicks": [
+          {
+            "gimmickId": 7001,
+            "areaId": 0,
+            "gimmickType": "EnteringMap",
+            "mapId": 20010120101,
+            "defaultEnable": true,
+            "param": {
+              "PointId": 1,
+              "FadeParamName": ""
+            },
+            "relativePosition": [
+              0,
+              0,
+              -15
+            ],
+            "relativeRotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "gimmickId": 7002,
+            "areaId": 1,
+            "gimmickType": "StartPoint",
+            "mapId": 3001011410003,
+            "defaultEnable": true,
+            "param": {
+              "WarpId": 1,
+              "FadeParamName": "",
+              "Name": "start",
+              "IsFreeWalkQuestAvailable": false
+            },
+            "relativePosition": [
+              0,
+              0,
+              0
+            ],
+            "relativeRotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "mapEnemyGroups": [
+          {
+            "areaId": 1,
+            "no": 1,
+            "mapEnemyPopPoints": [
+              {
+                "no": 1,
+                "relativePosition": [
+                  0,
+                  0,
+                  9
+                ],
+                "enemyUnits": [
+                  {
+                    "mapEnemyId": 1,
+                    "enemyUniqueIds": [
+                      1
+                    ],
+                    "enemyId": 200200110,
+                    "groupNo": 1,
+                    "popCount": 1,
+                    "name": "Sword Goblin",
+                    "level": 1,
+                    "hp": 30,
+                    "physicalAttack": 10,
+                    "physicalDefense": 5,
+                    "magicalDefense": 5,
+                    "scaleFactor": 1.0,
+                    "modelId": 1007001,
+                    "motionId": 1007001,
+                    "sequenceId": 200200110,
+                    "hateId": 1,
+                    "design": null,
+                    "breakable": true,
+                    "breakHp": 100
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "areaId": 1,
+            "no": 2,
+            "mapEnemyPopPoints": [
+              {
+                "no": 2,
+                "relativePosition": [
+                  -5,
+                  0,
+                  5
+                ],
+                "enemyUnits": [
+                  {
+                    "mapEnemyId": 2,
+                    "enemyUniqueIds": [
+                      2
+                    ],
+                    "enemyId": 200200110,
+                    "groupNo": 2,
+                    "popCount": 1,
+                    "name": "Sword Goblin",
+                    "level": 1,
+                    "hp": 30,
+                    "physicalAttack": 10,
+                    "physicalDefense": 5,
+                    "magicalDefense": 5,
+                    "scaleFactor": 1.0,
+                    "modelId": 1007001,
+                    "motionId": 1007001,
+                    "sequenceId": 200200110,
+                    "hateId": 1,
+                    "design": null,
+                    "breakable": true,
+                    "breakHp": 100
+                  }
+                ]
+              },
+              {
+                "no": 3,
+                "relativePosition": [
+                  5,
+                  0,
+                  5
+                ],
+                "enemyUnits": [
+                  {
+                    "mapEnemyId": 3,
+                    "enemyUniqueIds": [
+                      3
+                    ],
+                    "enemyId": 200200110,
+                    "groupNo": 2,
+                    "popCount": 1,
+                    "name": "Sword Goblin",
+                    "level": 1,
+                    "hp": 30,
+                    "physicalAttack": 10,
+                    "physicalDefense": 5,
+                    "magicalDefense": 5,
+                    "scaleFactor": 1.0,
+                    "modelId": 1007001,
+                    "motionId": 1007001,
+                    "sequenceId": 200200110,
+                    "hateId": 1,
+                    "design": null,
+                    "breakable": true,
+                    "breakHp": 100
+                  }
+                ]
+              }
+            ],
+            "popType": "Event"
+          }
+        ],
+        "challengeMission": null,
+        "bossBattle": null
+      }
+    ],
     "questEventDataSet": {
       "questEvents": [
         {
@@ -55,16 +392,5 @@
         }
       ]
     }
-  },
-  "questStage": {
-    "episodes": [
-      {
-        "questEpisodeId": 900001101,
-        "type": "Prologue",
-        "assetName": "1_000_001_001",
-        "timing": 1,
-        "no": 0
-      }
-    ]
   }
 }
