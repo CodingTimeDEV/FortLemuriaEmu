@@ -1,5 +1,4 @@
 """Shared response builders used across multiple routes."""
-from typing import Any
 
 import msgpack
 from .config import (
@@ -9,22 +8,18 @@ from .config import (
     KEEP_FILE,
 )
 from . import skel
-from .users import cur, uid, uname, update_user
+from .quests import quest_manager
+from .users import cur, uid, uname, update_user, verified_user
 from .utils import now
 
 from serverfiles.types.classes.CCharacterModel import CCharacterModel
 from serverfiles.types.classes.CCharacterProfileModel import CCharacterProfileModel
 
-from serverfiles.types.enums.EGender import EGender
-from serverfiles.types.enums.ECharacterBodyShape import ECharacterBodyShape
-
 def mock_user_flags() -> list:
-    return (
-        [{"userId": uid(), "userFlagId": "1", "type": 7, "value": True}]
-        if SKIP_PROLOGUE
-        else []
-    )
-
+    if SKIP_PROLOGUE or quest_manager.is_home_unlocked():
+        return [{"userId": uid(), "userFlagId": "1", "type": 7, "value": True}]
+    else:
+        return [{"userId": uid(), "userFlagId": "1", "type": 7, "value": False}]
 
 def account_response(model: str) -> dict:
     d = skel.default(model)
@@ -41,17 +36,19 @@ def account_response(model: str) -> dict:
         personalCode=cur()["personalCode"],
     )
 
-    isInQuest = MOCK_CUR_QUEST != -1
+    accountAttributes: dict = quest_manager.account_attributes(cur())
+    ua.update(accountAttributes)
+
+    # questId: int = MOCK_CUR_QUEST
+    # Quest-token authenticated accounts use their persisted quest progress
+    # if verified_user():
+    questId: int = cur().get("questProgress", {}).get("currentQuestId", MOCK_CUR_QUEST)
+    isInQuest = questId != -1
+
     if(isInQuest):
-        d["userDataSet"]["userCurrentQuest"].update(
-            userId=U,
-            questId=MOCK_CUR_QUEST
+        quest_manager.fill_current_quest(
+            d["userDataSet"]["userCurrentQuest"], cur(), questId
         )
-    else:
-        d["userDataSet"]["userCurrentQuest"].update(
-            userId=U
-        )
-        
 
     d["userDataSet"]["userFlags"] = mock_user_flags()
     ua["currentPartyNo"] = 1
@@ -119,8 +116,8 @@ def account_response(model: str) -> dict:
         "defaultTips": [{"id": 1, "title": "mocking", "image": "", "text": "mocking"}],
         "farmDataSet": farm_data,
     }
-    return d
 
+    return d
 
 def ensure_registered() -> None:
     """Auto-register unknown accounts (mimics original reg_info side-effect)."""
@@ -135,18 +132,14 @@ def ensure_registered() -> None:
             )
         )
 
-
 def mock_character() -> CCharacterModel:
     CharacterModel: CCharacterModel = CCharacterModel()
     CharacterModel.m_iCharacterId = MOCK_CHARACTER_ID
-    CharacterModel.m_szName = "Mock"
-    CharacterModel.m_szAnotherName = ""
-    CharacterModel.m_szMkName = ""
+    CharacterModel.m_szName = "Fina"
     CharacterModel.m_iCharacterProfileId = 1
-    CharacterModel.m_iModelId = 15
-    CharacterModel.m_iSeqId = 0
+    CharacterModel.m_iModelId = 49
+    CharacterModel.m_iIconId = 49
     CharacterModel.m_szMotionListAssetName = "h_025001_uniq_m"
-    CharacterModel.m_iIconId = 0
     CharacterModel.m_iDefaultWeaponId = 1
     CharacterModel.m_bIsPlayable = True
 
@@ -155,11 +148,6 @@ def mock_character() -> CCharacterModel:
 def mock_character_profile() -> CCharacterProfileModel:
     CharacterProfileModel: CCharacterProfileModel = CCharacterProfileModel()
     CharacterProfileModel.m_iCharacterProfileId = 1
-    CharacterProfileModel.m_szName = "Mock"
-    CharacterProfileModel.m_eGender = EGender.Other
-    CharacterProfileModel.m_eBodyShape = ECharacterBodyShape.Middle
-    CharacterProfileModel.m_szVoice = ""
-    CharacterProfileModel.m_iPersonality = 0
-    CharacterProfileModel.m_szAmmoName = ""
+    CharacterProfileModel.m_szName = "Fina"
 
     return CharacterProfileModel
