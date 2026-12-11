@@ -3,6 +3,8 @@ import os
 import threading
 from collections import OrderedDict
 
+from serverfiles.quests.models import Quest
+
 
 class QuestCache:
     """
@@ -33,7 +35,7 @@ class QuestCache:
                 return False
         return True
 
-    def get(self, quest_id):
+    def get(self, quest_id: int) -> Quest:
         with self._lock:
             running = self._running.get(quest_id)
             if running is not None:
@@ -49,7 +51,7 @@ class QuestCache:
                 self._idle.popitem(last=False)
             return quest
 
-    def pin(self, quest_id, owner) -> None:
+    def pin(self, quest_id: int, owner: object) -> None:
         """``owner`` now runs ``quest_id`` (a previous quest of the owner is released)."""
         with self._lock:
             if self._pinned_by.get(owner) == quest_id:

@@ -12,9 +12,9 @@ Endpoint handlers only parse the request and call the manager.
 Quest content lives in files (``quests/data``, see data/README.md), one per quest:
 
     data/<questId>.json          the quest (file name = questId)
-    data/_templates/<name>.json  shared parts, pulled in with  "extends": "<name>"
+    data/default.json            fallback for ids without a file of their own
 
-An id without a file falls back to the ``default`` template, so every quest id works.
+An id without a file falls back to ``default.json``, so every quest id works.
 Files are turned into typed models by QuestBuilder, the wire format is written by the
 serializer, per-account progress (users.json ``questProgress``) is handled here.
 Quests that are running (entered, not yet closed) stay in the QuestCache.
@@ -27,6 +27,7 @@ import time
 from typing import Any
 from dataclasses import dataclass, field
 
+from serverfiles.types.classes.CQuestEnterResponse import CQuestEnterResponse
 from serverfiles.types.enums.EGeneralItemType import EGeneralItemType
 
 from ..config import QUESTS_DIR
@@ -38,7 +39,7 @@ from .cache import QuestCache
 from .models import Quest
 
 DEFAULT_QUEST_ID = 1            # used when a request carries no questId
-DEFAULT_TEMPLATE = "default"    # template every quest id without a file falls back to
+DEFAULT_QUEST_FILE = "default.json"   # quest every id without a file of its own falls back to
 HOME_TUTORIAL_TYPE = 14         # tutorial that is run once after the first quest
 _QUEST_FILE = re.compile(r"^(\d+)\.json$")
 _CATALOG_REFRESH = 5.0          # seconds between directory scans
@@ -68,7 +69,7 @@ class QuestManager:
     def __init__(self, data_dir: str = QUESTS_DIR):
         self._dir = data_dir
         self._cache = QuestCache(self._load)
-        self._active: dict = {}     # steamId -> questId currently entered (tracked quests, memory only)
+        self._active: dict[str, Quest] = {}     # steamId -> quest currently entered (tracked quests, memory only)
         self._catalog: dict = {}    # every quest file, see _quests()
         self._catalog_key = None
         self._catalog_checked = 0.0
@@ -88,32 +89,19 @@ class QuestManager:
         
         return data
 
-    def _template_path(self, name: str) -> str:
-        if not re.fullmatch(r"[\w.-]+", str(name)):
-            raise ValueError("invalid template name %r" % (name,))
-        
-        for candidate in (os.path.join(self._dir, "_templates", name + ".json"),
-                          os.path.join(self._dir, name + ".json")):
-            if os.path.isfile(candidate):
-                return candidate
-            
-        raise ValueError("template %r not found in %s" % (name, self._dir))
-
     def _load(self, quest_id: int) -> tuple[Quest, list[tuple[str, int | None]]]:
         """Read + build one quest. Returns (quest, [(path, mtime_ns)]) for the cache."""
         own = os.path.join(self._dir, "%s.json" % quest_id)
         has_file = isinstance(quest_id, int) and quest_id > 0 and os.path.isfile(own)
         stamps = [(own, os.stat(own).st_mtime_ns if has_file else None)]   # a new file is noticed too
 
-        def template(name):
-            template_path = self._template_path(name)
-            stamps.append((template_path, os.stat(template_path).st_mtime_ns))
-            return self._read(template_path)
-
         # no file for this id -> the default quest
-        data = self._read(own) if has_file else {"extends": DEFAULT_TEMPLATE}
-        quest = QuestBuilder.build(quest_id, QuestBuilder.resolve(data, template),
-                                   own if has_file else self._template_path(DEFAULT_TEMPLATE))
+        path = own if has_file else os.path.join(self._dir, DEFAULT_QUEST_FILE)
+        if not has_file:
+            if not os.path.isfile(path):
+                raise ValueError("no quest file for %s and no %s in %s" % (quest_id, DEFAULT_QUEST_FILE, self._dir))
+            stamps.append((path, os.stat(path).st_mtime_ns))
+        quest = QuestBuilder.build(quest_id, self._read(path), path)
         return quest, stamps
 
     def _quests(self) -> dict[str, Quest]:
@@ -127,11 +115,9 @@ class QuestManager:
             if not os.path.isdir(self._dir):
                 return self._catalog
             
-            for folder in (self._dir, os.path.join(self._dir, "_templates")):
-                if os.path.isdir(folder):
-                    for name in os.listdir(folder):
-                        if name.endswith(".json"):
-                            files[os.path.join(folder, name)] = os.stat(os.path.join(folder, name)).st_mtime_ns
+            for name in os.listdir(self._dir):
+                if name.endswith(".json"):
+                    files[os.path.join(self._dir, name)] = os.stat(os.path.join(self._dir, name)).st_mtime_ns
 
             key = tuple(sorted(files.items()))
             if key != self._catalog_key:
@@ -228,15 +214,17 @@ class QuestManager:
         serializer.current_quest(model, user, quest_id, ranked[0] if ranked else None)
 
     # ── /api/quest/enter ──────────────────────────────────────────────────────
-    def quest_enter(self, quest: Quest, user: dict[str, Any]) -> dict:
+    def quest_enter(self, quest: Quest, user: dict[str, Any], mock: bool = False) -> CQuestEnterResponse:
         response = serializer.enter_response(quest, self._state(quest, user))
         if quest.tracked:
             if not user:
                 raise MockApiError(401, "Configured quest requires an authenticated account")
-            self._set_active(user, quest)
+            if not mock:
+                self._set_active(user, quest)
 
-        self._cache.pin(quest, user["steamId"] if user else None)    # running until closed
-        return response.toJSON()
+        if not mock:
+            self._cache.pin(quest.quest_id, user["steamId"] if user else None)    # running until closed
+        return response
 
     # ── /api/quest/clear ──────────────────────────────────────────────────────
     def quest_clear(self, user: dict[str, Any], idempotency_key: str, request_hash: str) -> ClearOutcome:
@@ -260,7 +248,7 @@ class QuestManager:
                 if active is None:
                     raise MockApiError(409, "No configured active quest to clear")
                 
-                quest = self.get_quest(active)
+                quest = self.get_quest(active.quest_id)
                 if quest.next_quest_id is None or not self.unlocked(quest, u):
                     raise MockApiError(409, "No configured active quest to clear")
                 
@@ -364,5 +352,8 @@ class QuestManager:
 
     def is_tutorial_complete(self) -> bool:
         return self._progress(cur()).get(P_HOME_TUTORIAL_PENDING) is False
+
+    def is_home_unlocked(self) -> bool:
+        return self._progress(cur()).get(P_HOME_UNLOCKED) is True
 
 quest_manager = QuestManager()

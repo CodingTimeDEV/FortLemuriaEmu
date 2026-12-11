@@ -8,7 +8,6 @@ annotations, so a new quest (or a new member of a type) needs no code.
 Quest file layout (JSON)::
 
     {
-      "extends":          "name",   # optional template (see QuestManager), deep-merged below this file
       "server":           { ... },  # progression / unlock rules, see Quest
       "questStage":       { ... },  # CQuestStageModel
       "questCurrentFloor":{ ... },  # CQuestCurrentFloorModel
@@ -48,7 +47,7 @@ from serverfiles.types.enums.EQuestState import EQuestState
 
 from .models import Quest
 
-_SECTIONS = {"extends", "server", "questStage", "questCurrentFloor", "questListEntry"}
+_SECTIONS = {"server", "questStage", "questCurrentFloor", "questListEntry"}
 _SERVER_KEYS = {"nextQuestId", "tracked", "requires", "clearedState", "firstClearFlag",
                 "onClear", "rankGroup", "requiredMonsters"}
 _HUNGARIAN = re.compile(r"^m_[a-z]*(?=[A-Z])")
@@ -76,8 +75,8 @@ class QuestBuilder:
 
     # ── quest ─────────────────────────────────────────────────────────────────
     @staticmethod
-    def build(quest_id, data: dict, source: str = "") -> Quest:
-        """``data`` = quest file content with templates already merged (see ``resolve``)."""
+    def build(quest_id: int, data: dict, source: str = "") -> Quest:
+        """``data`` = content of the quest file."""
         try:
             unknown = set(data) - _SECTIONS
             if unknown:
@@ -125,31 +124,6 @@ class QuestBuilder:
         except (ValueError, TypeError) as e:
             raise ValueError("quest %s%s: %s" % (quest_id, " (%s)" % source if source else "", e)) from None
 
-    # ── templates ─────────────────────────────────────────────────────────────
-    @staticmethod
-    def resolve(data: dict, load_template, _seen: tuple = ()) -> dict:
-        """Merge the ``extends`` chain: template first, the quest's own values win."""
-        name = data.get("extends")
-        if name is None or '':
-            return data
-        if name in _seen:
-            raise ValueError("template cycle: %s" % " -> ".join(_seen + (name,)))
-        base = QuestBuilder.resolve(load_template(name), load_template, _seen + (name,))
-        merged = QuestBuilder.merge(base, data)
-        merged.pop("extends", None)
-        return merged
-
-    @staticmethod
-    def merge(base: dict, override: dict) -> dict:
-        """Deep merge: objects are merged key by key, everything else (incl. lists) is replaced."""
-        result = copy.deepcopy(base)
-        for key, value in override.items():
-            if isinstance(value, dict) and isinstance(result.get(key), dict):
-                result[key] = QuestBuilder.merge(result[key], value)
-            else:
-                result[key] = copy.deepcopy(value)
-        return result
-
     # ── generic typed model filling ───────────────────────────────────────────
     @staticmethod
     def json_key(member: str) -> str:
@@ -158,7 +132,7 @@ class QuestBuilder:
         return stripped[:1].lower() + stripped[1:]
 
     @staticmethod
-    def model(cls: type, data: dict, path: str = "") -> Any:
+    def model(cls: type[CTypeImplBaseClass], data: dict, path: str = "") -> CTypeImplBaseClass:
         if not isinstance(data, dict):
             raise TypeError("%s: expected an object for %s, got %r" % (path, cls.__name__, data))
         members, wire = {}, _wire_keys(cls)
@@ -166,11 +140,13 @@ class QuestBuilder:
             for key in (wire.get(name), QuestBuilder.json_key(name), name, name[2:]):
                 if key:
                     members.setdefault(key, (annotation, name))
-        obj = cls()
+        obj = cls.default()
         for key, value in data.items():
             if key not in members:
                 valid = sorted({wire.get(n) or QuestBuilder.json_key(n) for _, n in cls.fields()})
                 raise ValueError("%s: unknown key %r for %s (valid: %s)" % (path, key, cls.__name__, ", ".join(valid)))
+            if value is None:
+                continue
             annotation, name = members[key]
             setattr(obj, name, QuestBuilder._convert(annotation, value, "%s.%s" % (path, key)))
         return obj
@@ -238,7 +214,7 @@ class QuestBuilder:
         return value
 
     @staticmethod
-    def _enum(tp: type, value: Any, path: str) -> Any:
+    def _enum(tp: type[enum.Enum], value: Any, path: str) -> enum.Enum:
         try:
             if isinstance(value, str):
                 for candidate in (value, value + "_"):        # "None" is declared as None_
