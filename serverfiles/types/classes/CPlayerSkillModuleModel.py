@@ -9,6 +9,6 @@ class CPlayerSkillModuleModel(CTypeImplBaseClass):
 
     def toJSON(self) -> dict[str, Any]:
         return {
-            "playerSkillModuleType": self.m_ePlayerSkillModuleType.value,
+            "moduleType": 0, #self.m_ePlayerSkillModuleType.value,
             "values": self.m_arrValues
         }

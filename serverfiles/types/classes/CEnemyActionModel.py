@@ -26,6 +26,8 @@ class CEnemyActionModel(CModel):
 
     def toJSON(self) -> dict[str, Any]:
         return {
+            "ids": [],
+            "index": 0,
             "enemyActionId": self.m_iEnemyActionId,
             "attackId": self.m_iAttackId,
             "attackActionIds": self.m_arrAttackActionIds,

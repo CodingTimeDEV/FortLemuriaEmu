@@ -30,7 +30,8 @@ class CQuestModel(CTypeImplBaseClass):
     m_bCanRevive: bool
     m_iReviveCount: int
     m_iRescueCount: int
-    m_eDifficulty: EQuestDifficulty 
+    m_eDifficulty: EQuestDifficulty
+    m_iRecommendedCombatPower: int
     m_iRecommendedElementalType: EElementalType
     m_ePredeterminedComponent: EQuestPredeterminedComponent
     m_ePredeterminedComponentExpireAt: Timestamp
@@ -49,7 +50,7 @@ class CQuestModel(CTypeImplBaseClass):
     m_eResetType: EQuestResetType
     m_iAcceptableCount: int
     m_iAcceptedCount: int
-    m_iClearedCount: int
+    m_iClearableCount: int
     m_iClearCount: int
     m_StartAt: Timestamp
     m_EndAt: Timestamp
@@ -70,9 +71,11 @@ class CQuestModel(CTypeImplBaseClass):
             "reviveCount": self.m_iReviveCount,
             "rescueCount": self.m_iRescueCount,
             "difficulty": self.m_eDifficulty.value,
+            "recommendedCombatPower": self.m_iRecommendedCombatPower,
             "recommendedElementalType": self.m_iRecommendedElementalType.value,
             "predeterminedComponent": self.m_ePredeterminedComponent.value,
             "predeterminedComponentExpireAt": self.m_ePredeterminedComponentExpireAt,
+            "clearCondition": self.m_szClearCondition,
             "clearAction": self.m_eClearAction.value,
             "timeLimit": self.m_iTimeLimit,
             "firstClearRankPoint": self.m_iFirstClearRankPoint,
@@ -87,7 +90,7 @@ class CQuestModel(CTypeImplBaseClass):
             "resetType": self.m_eResetType.value,
             "acceptableCount": self.m_iAcceptableCount,
             "acceptedCount": self.m_iAcceptedCount,
-            "clearedCount": self.m_iClearedCount,
+            "clearableCount": self.m_iClearableCount,
             "clearCount": self.m_iClearCount,
             "startAt": self.m_StartAt,
             "endAt": self.m_EndAt

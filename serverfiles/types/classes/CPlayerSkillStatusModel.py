@@ -37,7 +37,6 @@ class CPlayerSkillStatusModel(CTypeImplBaseClass):
     def toJSON(self) -> dict[str, Any]:
         return {
             "playerSkillStatusId": self.m_iPlayerSkillStatusId,
-            "statusId": self.m_iPlayerSkillStatusId,
             "playerSkillId": self.m_iPlayerSkillId,
             "rank": self.m_iRank,
             "consumedSp": self.m_iConsumedSp,
