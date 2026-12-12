@@ -1,0 +1,51 @@
+{
+  "questStage": {
+    "questName": "Prologue Home",
+    "questGroupName": "Prologue",
+    "questType": "None",
+    "stageType": "Episode",
+    "mapType": "Town",
+    "state": "None",
+    "floorCount": 1,
+    "timeLimit": 0,
+    "defaultStartWarpId": 1,
+    "firstClearRewards": [],
+    "episodes": [
+      {
+        "questEpisodeId": 900001103,
+        "type": "Main",
+        "assetName": "1_000_001_006",
+        "timing": 0,
+        "no": 1
+      }
+    ],
+    "enteringMap": {
+      "mapSceneId": 10100101101,
+      "mapType": "Town"
+    },
+    "clearAction": "ReadEpisode",
+    "clearCondition": ""
+  },
+  "questCurrentFloor": {
+    "sceneId": 20010130101,
+    "mapId": 10100101101,
+    "floor": 1,
+    "gimmicks": [],
+    "questEventDataSet": {
+      "questEvents": [
+        {
+          "questEventId": 1,
+          "questEventType": "QuestComplete",
+          "param": {}
+        }
+      ]
+    }
+  },
+  "server": {
+    "nextQuestId": 0,
+    "onClear": {
+      "homeUnlocked": true,
+      "homeTutorialPending": true
+    }
+  }
+}
