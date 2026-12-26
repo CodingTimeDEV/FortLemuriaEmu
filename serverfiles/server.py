@@ -29,18 +29,11 @@ from .users import set_current_user, set_request_context, quest_token, cur
 from .utils import now, log_event, MockApiError
 from .routes import ROUTES
 
+from .ssl_cert import ensure_cert
+
 
 # ── TLS context ────────────────────────────────────────────────────────────────
 _ssl_ctx: ssl.SSLContext | None = None
-
-try:
-    _ssl_ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-    _ssl_ctx.minimum_version = ssl.TLSVersion.TLSv1
-    _ssl_ctx.set_ciphers("ALL:@SECLEVEL=0")
-    _ssl_ctx.load_cert_chain(CERT_FILE, KEY_FILE)
-except (OSError, ssl.SSLError):
-    _ssl_ctx = None
-
 
 # Paths whose config/state errors are reported as a 500 instead of crashing the handler
 QUEST_PATHS = ("/api/quest/enter", "/api/tutorial/quest-enter", "/api/quest/clear")
@@ -249,6 +242,20 @@ class MockServer(ThreadingHTTPServer):
 
 
 def start(host: str = HOST, port: int = PORT) -> None:
+    ensure_cert(
+        CERT_FILE,
+        KEY_FILE
+    )
+
+    global _ssl_ctx
+    try:
+        _ssl_ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        _ssl_ctx.minimum_version = ssl.TLSVersion.TLSv1
+        _ssl_ctx.set_ciphers("ALL:@SECLEVEL=0")
+        _ssl_ctx.load_cert_chain(CERT_FILE, KEY_FILE)
+    except (OSError, ssl.SSLError):
+        _ssl_ctx = None
+
     srv = MockServer((host, port), MockHandler)
     print(f"[mock-server] listening on {host}:{port} (TLS={'on' if _ssl_ctx else 'off'})")
     print(f"[mock-server] read path {_HERE}")
